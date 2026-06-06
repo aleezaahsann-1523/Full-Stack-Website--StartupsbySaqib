@@ -88,6 +88,65 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
   // Detailed Modal view for selected inquiry record
   const [leadDetailsModal, setLeadDetailsModal] = useState<Lead | null>(null);
 
+  // SMTP Config state checkers
+  const [smtpStatus, setSmtpStatus] = useState<any>(null);
+  const [smtpLoading, setSmtpLoading] = useState(false);
+  const [testEmailAddress, setTestEmailAddress] = useState("startupsbysaqib@gmail.com");
+  const [smtpTestResult, setSmtpTestResult] = useState<any>(null);
+
+  const fetchSmtpStatus = async (codeToVerify: string) => {
+    try {
+      const res = await fetch("/api/admin/smtp-status", {
+        headers: {
+          "x-admin-key": codeToVerify,
+        }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSmtpStatus(data);
+      }
+    } catch (err) {
+      console.error("Failed to fetch SMTP status:", err);
+    }
+  };
+
+  const handleTestSmtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const savedPasscode = localStorage.getItem("saqib_admin_passcode") || passcode;
+    if (!savedPasscode) return;
+
+    setSmtpLoading(true);
+    setSmtpTestResult(null);
+    try {
+      const res = await fetch("/api/admin/smtp-test", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-key": savedPasscode,
+        },
+        body: JSON.stringify({ email: testEmailAddress }),
+      });
+      const data = await res.json();
+      setSmtpTestResult({
+        success: res.ok && data.success,
+        message: data.message || data.error || "Unknown response from test API."
+      });
+      if (res.ok && data.success) {
+        showToast("💡 SMTP Test Email Sent successfully!");
+      } else {
+        showToast("⚠️ SMTP Test Email send failed.");
+      }
+    } catch (err: any) {
+      setSmtpTestResult({
+        success: false,
+        message: err.message
+      });
+      showToast("🔴 Connection error while running live email SMTP test.");
+    } finally {
+      setSmtpLoading(false);
+    }
+  };
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => {
@@ -129,6 +188,9 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
           setBlockedDates(Array.isArray(datesData.dates) ? datesData.dates : (Array.isArray(datesData) ? datesData : []));
           setDetailedBlockedDates(Array.isArray(datesData.detailedDates) ? datesData.detailedDates : []);
         }
+
+        // Fetch SMTP configuration diagnostics
+        fetchSmtpStatus(codeToVerify);
       } else {
         const errData = await leadsRes.json().catch(() => ({}));
         setAuthError(errData.error || "Authentication failed. Invalid passcode.");
@@ -871,6 +933,154 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
                     ))}
                   </div>
                 )}
+              </div>
+
+              {/* --- SMTP CONTEXTUAL DIAGNOSTIC CARDS --- */}
+              <div className="border border-neutral-900 bg-neutral-950/40 p-5 rounded space-y-4">
+                <div className="flex items-center justify-between pb-2.5 border-b border-neutral-900">
+                  <h4 className="text-[10px] font-mono uppercase tracking-widest text-[#D9D9D9] font-medium flex items-center gap-2">
+                    <Mail className="w-3.5 h-3.5 text-purple-400" />
+                    SMTP Forwarding diagnostics
+                  </h4>
+                  <button
+                    type="button"
+                    onClick={() => fetchSmtpStatus(localStorage.getItem("saqib_admin_passcode") || "")}
+                    className="p-1 hover:bg-neutral-900 text-neutral-500 hover:text-white transition-all rounded cursor-pointer"
+                    title="Reload SMTP Status"
+                  >
+                    <RefreshCw className="w-3 h-3" />
+                  </button>
+                </div>
+
+                {/* Live Status Indicator */}
+                {!smtpStatus ? (
+                  <div className="text-[11px] font-mono text-neutral-500 animate-pulse flex items-center gap-2 py-1">
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    Analyzing active mail configurations...
+                  </div>
+                ) : smtpStatus.success ? (
+                  <div className="p-3 bg-emerald-950/20 border border-emerald-900/30 rounded text-xs text-emerald-400 font-mono space-y-1">
+                    <div className="flex items-center gap-1.5 font-bold">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                      SYSTEM STATUS: OPERATIONAL
+                    </div>
+                    <p className="text-[10px] text-neutral-400 font-sans leading-normal">
+                      The mail server is responding, authenticated, and ready to forward real-time leads.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="p-3 bg-red-950/20 border border-red-900/30 rounded text-xs text-red-400 font-mono space-y-1">
+                    <div className="flex items-center gap-1.5 font-bold">
+                      <AlertTriangle className="w-4 h-4 text-red-500" />
+                      SYSTEM STATUS: OFFLINE
+                    </div>
+                    <p className="text-[10px] text-neutral-400 font-sans leading-normal text-start">
+                      Email forwarding is inactive. Inquiries will log to database in admin dashboard, but automatic email delivery to Saqib is currently bypassed.
+                    </p>
+                  </div>
+                )}
+
+                {/* Config audit details */}
+                {smtpStatus && (
+                  <div className="space-y-1.5 text-[11px] font-mono bg-black rounded p-3 border border-neutral-900">
+                    <div className="flex justify-between items-center text-start">
+                      <span className="text-neutral-500">SMTP_HOST:</span>
+                      <span className="text-neutral-300 font-bold truncate max-w-[140px]" title={smtpStatus.configState?.SMTP_HOST}>
+                        {smtpStatus.configState?.SMTP_HOST || "Unset"}
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center text-start">
+                      <span className="text-neutral-500">SMTP_PORT:</span>
+                      <span className="text-neutral-300 font-bold">{smtpStatus.configState?.SMTP_PORT || "Unset"}</span>
+                    </div>
+                    <div className="flex justify-between items-center text-start">
+                      <span className="text-neutral-500">SMTP_USER:</span>
+                      <span className="text-neutral-300 font-bold truncate max-w-[140px]" title={smtpStatus.configState?.SMTP_USER}>
+                        {smtpStatus.configState?.SMTP_USER || "Unset"}
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center text-start">
+                      <span className="text-neutral-500">SMTP_PASS:</span>
+                      <span className={`font-bold ${smtpStatus.configState?.SMTP_PASS_LENGTH ? "text-emerald-500" : "text-amber-500"}`}>
+                        {smtpStatus.configState?.SMTP_PASS_LENGTH ? `Set (${smtpStatus.configState.SMTP_PASS_LENGTH} chars)` : "Unset"}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Specific configuration error warnings */}
+                {smtpStatus && !smtpStatus.success && smtpStatus.error && (
+                  <div className="bg-neutral-900 p-3 rounded border border-neutral-850 space-y-1 text-start">
+                    <span className="text-[9px] font-mono uppercase tracking-wider text-red-400 font-bold block">CONNECTION LOG REPORT</span>
+                    <pre className="text-[10px] font-mono text-neutral-300 whitespace-pre-wrap break-all leading-normal max-h-36 overflow-y-auto">
+                      {smtpStatus.error}
+                    </pre>
+                  </div>
+                )}
+
+                {/* Diagnostic test dispatch utility built for Saqib */}
+                {smtpStatus && (
+                  <form onSubmit={handleTestSmtp} className="space-y-2 text-start">
+                    <label className="block text-[9px] font-mono uppercase tracking-widest text-neutral-400">
+                      Forwarding Dispatcher Test
+                    </label>
+                    <div className="flex gap-1.5">
+                      <input
+                        type="email"
+                        required
+                        value={testEmailAddress}
+                        onChange={(e) => setTestEmailAddress(e.target.value)}
+                        placeholder="Recipient email address"
+                        className="flex-1 bg-black border border-neutral-800 text-[11px] text-white p-2 outline-none focus:border-purple-500 font-mono rounded"
+                      />
+                      <button
+                        type="submit"
+                        disabled={smtpLoading}
+                        className="bg-purple-950 hover:bg-purple-900 hover:text-white border border-purple-800 text-purple-300 px-3 py-2 text-[10px] font-bold font-mono uppercase tracking-wide rounded transition-all cursor-pointer flex items-center justify-center gap-1 shrink-0"
+                      >
+                        {smtpLoading ? (
+                          <RefreshCw className="w-3 h-3 animate-spin" />
+                        ) : (
+                          "Test Link"
+                        )}
+                      </button>
+                    </div>
+
+                    {/* Show execution feedback */}
+                    {smtpTestResult && (
+                      <div className={`p-2.5 rounded text-[10px] font-mono leading-relaxed border text-start ${
+                        smtpTestResult.success 
+                          ? "bg-emerald-950/15 border-emerald-950 text-emerald-400" 
+                          : "bg-red-950/15 border-red-950 text-red-400"
+                      }`}>
+                        <div className="font-bold uppercase tracking-wider mb-0.5">
+                          {smtpTestResult.success ? "✓ Mail Sent" : "✗ SMTP Blocked"}
+                        </div>
+                        <p className="text-[10px] leading-normal">{smtpTestResult.message}</p>
+                      </div>
+                    )}
+                  </form>
+                )}
+
+                {/* Helpful guides on configuring app passwords */}
+                <div className="bg-neutral-900/40 p-3 rounded border border-neutral-900 text-[10px] leading-relaxed text-neutral-500 text-start space-y-1">
+                  <div className="font-semibold text-neutral-400 flex items-center gap-1 font-mono uppercase text-[9px] tracking-wide">
+                    <Info className="w-3.5 h-3.5 text-neutral-500" />
+                    Configure system credentials
+                  </div>
+                  <ol className="list-decimal pl-4.5 space-y-1 leading-normal text-[10px] text-neutral-500 font-sans">
+                    <li>Click the <strong>Settings</strong> gear (top right of Google AI Studio).</li>
+                    <li>Add/update these environment variables:
+                      <ul className="list-disc pl-3 mt-0.5 space-y-0.5 text-neutral-600">
+                        <li><code className="text-gray-400 font-mono">SMTP_HOST</code>: (e.g. <code className="bg-black/40 px-1 py-0.5 rounded text-[10px]">smtp.gmail.com</code>)</li>
+                        <li><code className="text-gray-400 font-mono">SMTP_PORT</code>: (<code className="bg-black/40 px-1 py-0.5 rounded text-[10px]">587</code>)</li>
+                        <li><code className="text-gray-400 font-mono">SMTP_USER</code>: (e.g. your Gmail handle)</li>
+                        <li><code className="text-gray-400 font-mono">SMTP_PASS</code>: (16-char Google App Password)</li>
+                      </ul>
+                    </li>
+                    <li>For Gmail, generate a <strong>16-character App Password</strong> from your Google Account &rarr; Security &rarr; 2-step Verification &rarr; App Passwords. Standard Google passwords will fail automatically.</li>
+                  </ol>
+                </div>
               </div>
             </div>
 
