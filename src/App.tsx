@@ -222,7 +222,7 @@ export default function App() {
                 <span className="block text-4xl sm:text-5xl font-light italic serif text-white opacity-90 font-serif">
                   Crafting
                 </span>
-                <span className="block text-5xl sm:text-6xl lg:text-7xl font-sans font-black uppercase tracking-tight text-[#F5F5F5] leading-none mt-2">
+                <span className="block text-4xl sm:text-6xl lg:text-7xl font-sans font-black uppercase tracking-tight text-[#F5F5F5] leading-none mt-2">
                   Extraordinary
                 </span>
                 <span className="block text-4xl sm:text-6xl lg:text-7xl font-sans font-bold uppercase tracking-tight leading-none mt-1.5 text-stroke-white text-transparent">
