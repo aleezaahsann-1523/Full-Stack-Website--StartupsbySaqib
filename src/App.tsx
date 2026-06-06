@@ -287,10 +287,8 @@ export default function App() {
           
           {/* Section Heading */}
           <div className="mb-16 md:mb-20 text-left">
-            <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-neutral-500 font-bold">
-              Core Competencies
-            </span>
-            <h2 className="font-serif text-4xl md:text-5xl font-light tracking-wide mt-2 text-neutral-900">
+            
+            <h2 className="font-serif text-4xl md:text-5xl font-bold italic tracking-wide mt-2 text-neutral-900">
               Capabilities
             </h2>
             <p className="text-sm text-neutral-600 max-w-md mt-3 font-light">
@@ -348,15 +346,11 @@ export default function App() {
           
           {/* Header */}
           <div className="mb-16 md:mb-24 text-left">
-            <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-neutral-500">
-              Creative Protocol
-            </span>
-            <h2 className="font-serif text-4xl md:text-5xl font-light tracking-wide mt-2 text-[#111111]">
+            
+            <h2 className="font-serif text-4xl md:text-5xl font-bold italic tracking-wide mt-2 text-[#111111]">
               How We Work
             </h2>
-            <p className="text-xs text-[#111111] max-w-sm font-mono mt-3">
-              [ 4 PHASE PIPELINE DESIGNED FOR EXPEDIENT DELIVERY ]
-            </p>
+          
           </div>
 
           {/* Timeline Grid layout */}
