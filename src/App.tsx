@@ -71,6 +71,7 @@ export default function App() {
   const [contactLoading, setContactLoading] = useState(false);
   const [contactSuccess, setContactSuccess] = useState(false);
   const [contactError, setContactError] = useState("");
+  const [contactMailtoUrl, setContactMailtoUrl] = useState("");
 
   // Map icon strings to Lucide components
   const getServiceIcon = (iconName: string) => {
@@ -138,7 +139,14 @@ export default function App() {
       const emailSubject = `Startups By Saqib - Contact: ${contactSubject}`;
       const emailBody = `Hi Saqib,\n\nI have reached out via your quick contact form:\n\nName: ${contactName}\nEmail: ${contactEmail}\nSubject: ${contactSubject}\n\nMessage:\n${contactMessage}\n\nSent via startupsbysaqib.com direct mailto link`;
       const mailtoUrl = `mailto:Startupsbysaqib@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-      window.location.href = mailtoUrl;
+      setContactMailtoUrl(mailtoUrl);
+      
+      // Best-effort automatic mailto redirection (might be blocked by sandboxes/iframes)
+      try {
+        window.location.href = mailtoUrl;
+      } catch (err) {
+        console.warn("Auto-redirected mailto blocked by browser security:", err);
+      }
 
     } catch (err) {
       console.error(err);
@@ -207,14 +215,14 @@ export default function App() {
             <div>
               <div className="mb-6 flex items-center space-x-4">
                 <span className="h-px w-8 bg-white/30"></span>
-                <span className="text-[10px] uppercase tracking-[0.4em] text-[#D9D9D9] font-mono">Premium Production Agency</span>
+                <span className="text-[10px] uppercase tracking-[0.4em] text-[#D9D9D9] font-mono">Premium Digital Agency</span>
               </div>
               
               <h1 className="leading-[0.9] flex flex-col select-none text-left">
                 <span className="block text-4xl sm:text-5xl font-light italic serif text-white opacity-90 font-serif">
                   Crafting
                 </span>
-                <span className="block text-4xl sm:text-6xl lg:text-7xl font-sans font-black uppercase tracking-tight text-[#F5F5F5] leading-none mt-2">
+                <span className="block text-5xl sm:text-6xl lg:text-7xl font-sans font-black uppercase tracking-tight text-[#F5F5F5] leading-none mt-2">
                   Extraordinary
                 </span>
                 <span className="block text-4xl sm:text-6xl lg:text-7xl font-sans font-bold uppercase tracking-tight leading-none mt-1.5 text-stroke-white text-transparent">
@@ -223,7 +231,11 @@ export default function App() {
               </h1>
             </div>
 
-           
+            {/* Subheading: Agency Description */}
+            <p className="mt-10 text-base md:text-lg text-[#D9D9D9] font-light max-w-lg leading-relaxed opacity-80 font-sans">
+              We engineer beautiful visual identities, high-ticket photography campaigns, and sub-second loading custom headless e-commerce stores. Our methodology pairs mathematical code precision with high-fashion, premium visual aesthetic.
+            </p>
+
             {/* Buttons: Conversion triggers */}
             <div className="mt-12 flex flex-col sm:flex-row gap-6">
               <button
@@ -280,8 +292,10 @@ export default function App() {
           
           {/* Section Heading */}
           <div className="mb-16 md:mb-20 text-left">
-            
-            <h2 className="font-serif text-4xl md:text-5xl font-bold italic tracking-wide mt-2 text-neutral-900">
+            <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-neutral-500 font-bold">
+              Core Competencies
+            </span>
+            <h2 className="font-serif text-4xl md:text-5xl font-light tracking-wide mt-2 text-neutral-900">
               Capabilities
             </h2>
             <p className="text-sm text-neutral-600 max-w-md mt-3 font-light">
@@ -339,12 +353,14 @@ export default function App() {
           
           {/* Header */}
           <div className="mb-16 md:mb-24 text-left">
-           
-            <h2 className="font-serif text-4xl md:text-5xl font-bold italic tracking-wide mt-2 text-[#111111]">
+            <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-neutral-500">
+              Creative Protocol
+            </span>
+            <h2 className="font-serif text-4xl md:text-5xl font-light tracking-wide mt-2 text-[#111111]">
               How We Work
             </h2>
             <p className="text-xs text-[#111111] max-w-sm font-mono mt-3">
-               4 PHASE PIPELINE DESIGNED FOR EXPEDIENT DELIVERY 
+              [ 4 PHASE PIPELINE DESIGNED FOR EXPEDIENT DELIVERY ]
             </p>
           </div>
 
@@ -538,9 +554,10 @@ export default function App() {
                 <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Find Our Channels</span>
                 <div className="flex gap-3">
                   {[
-                    { id: "facebook", icon: <Facebook className="w-4 h-4" />, url: "https://www.facebook.com/share/1CWLtzsPT1/" },
-                    { id: "instagram", icon: <Instagram className="w-4 h-4" />, url: "https://www.instagram.com/startupsbysaqib?igsh=MTd2ZDY0bHZsd3AydQ==" },
-                  
+                    { id: "facebook", icon: <Facebook className="w-4 h-4" />, url: "https://facebook.com" },
+                    { id: "instagram", icon: <Instagram className="w-4 h-4" />, url: "https://instagram.com" },
+                    { id: "linkedin", icon: <Linkedin className="w-4 h-4" />, url: "https://linkedin.com" },
+                    { id: "youtube", icon: <Youtube className="w-4 h-4" />, url: "https://youtube.com" }
                   ].map((soc) => (
                     <a
                       id={`social-icon-${soc.id}`}
@@ -557,7 +574,7 @@ export default function App() {
                   {/* Styled solid TikTok Icon */}
                   <a
                     id="social-icon-tiktok"
-                    href="https://www.tiktok.com/@startupsbysaqib?_r=1&_t=ZS-96vjqAaBePy"
+                    href="https://tiktok.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-10 h-10 border border-neutral-850 hover:border-neutral-700 bg-neutral-900/20 hover:bg-white hover:text-black rounded-full flex items-center justify-center text-neutral-400 text-xs font-mono font-extrabold uppercase transition-all cursor-pointer"
@@ -698,6 +715,16 @@ export default function App() {
                       <MessageSquare className="w-3.5 h-3.5" />
                       Verify on WhatsApp Chat
                     </button>
+                    {contactMailtoUrl && (
+                      <a
+                        id="btn-success-contact-email-backup"
+                        href={contactMailtoUrl}
+                        className="w-full bg-neutral-900 hover:bg-neutral-850 text-neutral-300 border border-neutral-800 rounded-lg py-2 text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors font-semibold"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-neutral-450" />
+                        Draft Email (Backup Option)
+                      </a>
+                    )}
                   </div>
 
                   <button
@@ -732,9 +759,11 @@ export default function App() {
             <div className="col-span-1 md:col-span-4 space-y-4">
               <div className="flex flex-col select-none leading-none">
                 <span className="font-serif text-2xl font-bold tracking-wider text-white uppercase">
-                  Startups by Saqib
+                  Saqib
                 </span>
-                
+                <span className="font-mono text-[9px] text-neutral-500 tracking-[0.25em] uppercase mt-0.5">
+                  Startups
+                </span>
               </div>
               <p className="text-xs text-neutral-500 leading-relaxed font-light max-w-xs">
                 Premium services agency curating high-fashion photography campaigns, custom API web engineering, and Shopify Theme 2.0 architectures for high-ticket startups.
@@ -762,7 +791,7 @@ export default function App() {
             <div className="col-span-1 md:col-span-3 space-y-3.5">
               <span className="font-mono text-[9px] tracking-widest text-[#D9D9D9] uppercase block">Capabilities</span>
               <div className="flex flex-col gap-2 text-xs">
-                {["Photoshoot", "Photo Editing", "Video Shoot", "Video Editing", "Custom Web Development", "Shopify Setup Development", "3D Photo Shoot"].map((cap) => (
+                {["Photoshoot Campaigning", "Fine Retouching (Photo)", "Video Shoot (RED Cinema)", "VFX & Video Editing", "NextJS/Vite Web Dev", "Shopify Setup Development", "3D Geometric Rendering"].map((cap) => (
                   <button
                     id={`footer-cap-${cap.replace(/\s+/g, "-")}`}
                     key={cap}
@@ -810,6 +839,11 @@ export default function App() {
               </button>
             </div>
 
+            <div className="flex gap-4">
+              <a id="footer-terms" href="#" className="hover:text-neutral-400">Terms of Brief</a>
+              <a id="footer-privacy" href="#" className="hover:text-neutral-400">Privacy Policy</a>
+              <a id="footer-branding" href="#" className="hover:text-neutral-400">Fine Art License</a>
+            </div>
           </div>
 
         </div>
