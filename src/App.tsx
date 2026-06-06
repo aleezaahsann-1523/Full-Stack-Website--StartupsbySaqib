@@ -215,7 +215,7 @@ export default function App() {
             <div>
               <div className="mb-6 flex items-center space-x-4">
                 <span className="h-px w-8 bg-white/30"></span>
-                <span className="text-[10px] uppercase tracking-[0.4em] text-[#D9D9D9] font-mono">Premium Digital Agency</span>
+                <span className="text-[10px] uppercase tracking-[0.4em] text-[#D9D9D9] font-mono">Premium Production Agency</span>
               </div>
               
               <h1 className="leading-[0.9] flex flex-col select-none text-left">
