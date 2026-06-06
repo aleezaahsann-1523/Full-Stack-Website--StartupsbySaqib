@@ -231,11 +231,6 @@ export default function App() {
               </h1>
             </div>
 
-            {/* Subheading: Agency Description */}
-            <p className="mt-10 text-base md:text-lg text-[#D9D9D9] font-light max-w-lg leading-relaxed opacity-80 font-sans">
-              We engineer beautiful visual identities, high-ticket photography campaigns, and sub-second loading custom headless e-commerce stores. Our methodology pairs mathematical code precision with high-fashion, premium visual aesthetic.
-            </p>
-
             {/* Buttons: Conversion triggers */}
             <div className="mt-12 flex flex-col sm:flex-row gap-6">
               <button
