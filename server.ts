@@ -183,6 +183,107 @@ app.get("/api/leads", verifyAdmin, async (req, res) => {
   }
 });
 
+// API: Get SMTP verification status for Saqib's diagnosability panel
+app.get("/api/admin/smtp-status", verifyAdmin, async (req, res) => {
+  const host = process.env.SMTP_HOST || "";
+  const port = process.env.SMTP_PORT || "";
+  const user = process.env.SMTP_USER || "";
+  const pass = process.env.SMTP_PASS || "";
+
+  const configState = {
+    SMTP_HOST: host,
+    SMTP_PORT: port,
+    SMTP_USER: user,
+    SMTP_PASS_LENGTH: pass ? pass.trim().replace(/^["']|["']$/g, "").length : 0,
+  };
+
+  const transporter = createTransporter();
+  if (!transporter) {
+    return res.json({
+      success: false,
+      error: "SMTP transporter could not be created. One or more required environment variables (SMTP_HOST, SMTP_USER, SMTP_PASS) are missing or blank.",
+      configState
+    });
+  }
+
+  try {
+    // Verify SMTP connection and login with short timeout
+    await Promise.race([
+      transporter.verify(),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("SMTP Verification timed out after 8 seconds.")), 8000))
+    ]);
+
+    return res.json({
+      success: true,
+      message: "SMTP Connection verified and authenticated successfully! Emails can be dispatched from this environment.",
+      configState
+    });
+  } catch (verifyErr: any) {
+    console.error("🔴 [SMTP Verify Error] Verification failed:", verifyErr);
+    return res.json({
+      success: false,
+      error: `Verification failed: ${verifyErr.message || verifyErr}`,
+      configState
+    });
+  }
+});
+
+// API: Dispatch a live test SMTP email
+app.post("/api/admin/smtp-test", verifyAdmin, async (req, res) => {
+  const transporter = createTransporter();
+  if (!transporter) {
+    return res.status(400).json({
+      success: false,
+      error: "SMTP transporter could not be created because environment configuration parameters are missing."
+    });
+  }
+
+  const destinationInput = req.body.email || "startupsbysaqib@gmail.com";
+
+  try {
+    const mailOptions = {
+      from: `"SMTP Diagnostic" <${process.env.SMTP_USER}>`,
+      to: destinationInput,
+      subject: "🧪 Startups By Saqib - SMTP Live Diagnostic Mail Test",
+      html: `
+        <div style="font-family: sans-serif; padding: 25px; color: #111; max-width: 600px; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+          <div style="background-color: #10b981; color: white; padding: 15px 20px; border-radius: 8px 8px 0 0; font-weight: bold; font-size: 18px;">
+            ✦ Live SMTP Test Success!
+          </div>
+          <div style="padding: 20px; line-height: 1.6;">
+            <p>Greetings Saqib,</p>
+            <p>You are receiving this because you triggered a live SMTP mailer test from your executive workspace on <strong>startupsbysaqib.com</strong>.</p>
+            <p style="background-color: #f0fdf4; border-left: 4px solid #10b981; padding: 12px; color: #14532d; font-family: monospace; font-size: 13px;">
+              Configured SMTP Host: ${process.env.SMTP_HOST}<br>
+              Configured SMTP Port: ${process.env.SMTP_PORT}<br>
+              Sender Identity: ${process.env.SMTP_USER}
+            </p>
+            <p style="color: #4b5563; font-size: 14px;">
+              Your SMTP credentials and Nodemailer configuration are verified and fully operational! Real-time notifications for New Projects and Consultations will now reach you instantly in the background.
+            </p>
+          </div>
+          <div style="font-size: 11px; color: #9ca3af; margin-top: 40px; border-top: 1px solid #f3f4f6; padding-top: 15px; text-align: center;">
+            Diagnostic dispatch time: ${new Date().toUTCString()}
+          </div>
+        </div>
+      `
+    };
+
+    const info = await transporter.sendMail(mailOptions);
+    console.log("🟢 [SMTP Test Success] Test email successfully delivered:", info.messageId);
+    return res.json({
+      success: true,
+      message: `Diagnostic SMTP test mail successfully sent to ${destinationInput}! Message ID: ${info.messageId}`
+    });
+  } catch (err: any) {
+    console.error("🔴 [SMTP Test Dispatch Error]:", err);
+    return res.status(500).json({
+      success: false,
+      error: `Mailer dispatch failed: ${err.message || err}`
+    });
+  }
+});
+
 // API: Get all booked time slots with real-time double-booking prevention check
 app.get("/api/bookings", async (req, res) => {
   try {
