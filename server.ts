@@ -466,11 +466,10 @@ app.post("/api/start-project", async (req, res) => {
     // Try sending email via Nodemailer
     const transporter = createTransporter();
     if (transporter) {
-      try {
-        const mailOptions = {
-          from: `"Startups By Saqib Website" <${process.env.SMTP_USER}>`,
-          to: "startupsbysaqib@gmail.com",
-          subject: `🔥 New Project Request: ${category} by ${firstName} ${lastName}`,
+      const mailOptions = {
+        from: `"Startups By Saqib Website" <${process.env.SMTP_USER}>`,
+        to: "startupsbysaqib@gmail.com",
+        subject: `🔥 New Project Request: ${category} by ${firstName} ${lastName}`,
           html: `
             <div style="font-family: sans-serif; padding: 20px; color: #111; max-width: 600px; border: 1px solid #eaeaea; border-radius: 8px;">
               <h2 style="border-bottom: 2px solid #111; padding-bottom: 10px; font-weight: normal;">New Project Inquiry</h2>
@@ -491,16 +490,18 @@ app.post("/api/start-project", async (req, res) => {
             </div>
           `,
         };
-        console.log("📤 [SMTP] Dispatching project request email...");
-        const result = await transporter.sendMail(mailOptions);
-        console.log("🟢 [SMTP Success] Email dispatched successfully! Message ID:", result.messageId);
-      } catch (smtpErr: any) {
-        console.error("🔴 [SMTP Error] Email failed to send in /api/start-project:", smtpErr);
-        const passLen = (process.env.SMTP_PASS || "").trim().replace(/^["']|["']$/g, "").length;
-        if (passLen !== 16) {
-          console.warn(`⚠️ [SMTP Password Warning] Your Gmail App Password has only ${passLen} / 16 letters. Standard Google App Passwords are 16 characters.`);
-        }
-      }
+      console.log("📤 [SMTP] Dispatching project request email asynchronously in background...");
+      transporter.sendMail(mailOptions)
+        .then((result) => {
+          console.log("🟢 [SMTP Success] Email dispatched successfully! Message ID:", result.messageId);
+        })
+        .catch((smtpErr: any) => {
+          console.error("🔴 [SMTP Error] Email failed to send in /api/start-project:", smtpErr);
+          const passLen = (process.env.SMTP_PASS || "").trim().replace(/^["']|["']$/g, "").length;
+          if (passLen !== 16) {
+            console.warn(`⚠️ [SMTP Password Warning] Your Gmail App Password has only ${passLen} / 16 letters. Standard Google App Passwords are 16 characters.`);
+          }
+        });
     }
 
     res.json({
@@ -604,11 +605,10 @@ app.post("/api/schedule-call", async (req, res) => {
     // Try sending email via Nodemailer
     const transporter = createTransporter();
     if (transporter) {
-      try {
-        const mailOptions = {
-          from: `"Startups By Saqib Website" <${process.env.SMTP_USER}>`,
-          to: "startupsbysaqib@gmail.com",
-          subject: `📅 New Call Appointment Scheduled: ${name}`,
+      const mailOptions = {
+        from: `"Startups By Saqib Website" <${process.env.SMTP_USER}>`,
+        to: "startupsbysaqib@gmail.com",
+        subject: `📅 New Call Appointment Scheduled: ${name}`,
           html: `
             <div style="font-family: sans-serif; padding: 20px; color: #111; max-width: 600px; border: 1px solid #eaeaea; border-radius: 8px;">
               <h2 style="border-bottom: 2px solid #111; padding-bottom: 10px; font-weight: normal;">Call Scheduled</h2>
@@ -629,16 +629,18 @@ app.post("/api/schedule-call", async (req, res) => {
             </div>
           `,
         };
-        console.log("📤 [SMTP] Dispatching call scheduling email...");
-        const result = await transporter.sendMail(mailOptions);
-        console.log("🟢 [SMTP Success] Call scheduled email sent! Message ID:", result.messageId);
-      } catch (smtpErr: any) {
-        console.error("🔴 [SMTP Error] Email failed to send in /api/schedule-call:", smtpErr);
-        const passLen = (process.env.SMTP_PASS || "").trim().replace(/^["']|["']$/g, "").length;
-        if (passLen !== 16) {
-          console.warn(`⚠️ [SMTP Password Warning] Your Gmail App Password has only ${passLen} / 16 letters. Standard Google App Passwords are 16 characters.`);
-        }
-      }
+      console.log("📤 [SMTP] Dispatching call scheduling email asynchronously in background...");
+      transporter.sendMail(mailOptions)
+        .then((result) => {
+          console.log("🟢 [SMTP Success] Call scheduled email sent! Message ID:", result.messageId);
+        })
+        .catch((smtpErr: any) => {
+          console.error("🔴 [SMTP Error] Email failed to send in /api/schedule-call:", smtpErr);
+          const passLen = (process.env.SMTP_PASS || "").trim().replace(/^["']|["']$/g, "").length;
+          if (passLen !== 16) {
+            console.warn(`⚠️ [SMTP Password Warning] Your Gmail App Password has only ${passLen} / 16 letters. Standard Google App Passwords are 16 characters.`);
+          }
+        });
     }
 
     res.json({
@@ -679,11 +681,10 @@ app.post("/api/contact", async (req, res) => {
     // Try sending email via Nodemailer
     const transporter = createTransporter();
     if (transporter) {
-      try {
-        const mailOptions = {
-          from: `"Startups By Saqib Website" <${process.env.SMTP_USER}>`,
-          to: "startupsbysaqib@gmail.com",
-          subject: `✉️ Quick Contact: [${subject}] from ${name}`,
+      const mailOptions = {
+        from: `"Startups By Saqib Website" <${process.env.SMTP_USER}>`,
+        to: "startupsbysaqib@gmail.com",
+        subject: `✉️ Quick Contact: [${subject}] from ${name}`,
           html: `
             <div style="font-family: sans-serif; padding: 20px; color: #111; max-width: 600px; border: 1px solid #eaeaea; border-radius: 8px;">
               <h2 style="border-bottom: 2px solid #111; padding-bottom: 10px; font-weight: normal;">Contact Message Received</h2>
@@ -698,16 +699,18 @@ app.post("/api/contact", async (req, res) => {
             </div>
           `,
         };
-        console.log("📤 [SMTP] Dispatching general contact email...");
-        const result = await transporter.sendMail(mailOptions);
-        console.log("🟢 [SMTP Success] Contact email sent successfully! Message ID:", result.messageId);
-      } catch (smtpErr: any) {
-        console.error("🔴 [SMTP Error] Email failed to send in /api/contact:", smtpErr);
-        const passLen = (process.env.SMTP_PASS || "").trim().replace(/^["']|["']$/g, "").length;
-        if (passLen !== 16) {
-          console.warn(`⚠️ [SMTP Password Warning] Your Gmail App Password has only ${passLen} / 16 letters. Standard Google App Passwords are 16 characters.`);
-        }
-      }
+      console.log("📤 [SMTP] Dispatching general contact email asynchronously in background...");
+      transporter.sendMail(mailOptions)
+        .then((result) => {
+          console.log("🟢 [SMTP Success] Contact email sent successfully! Message ID:", result.messageId);
+        })
+        .catch((smtpErr: any) => {
+          console.error("🔴 [SMTP Error] Email failed to send in /api/contact:", smtpErr);
+          const passLen = (process.env.SMTP_PASS || "").trim().replace(/^["']|["']$/g, "").length;
+          if (passLen !== 16) {
+            console.warn(`⚠️ [SMTP Password Warning] Your Gmail App Password has only ${passLen} / 16 letters. Standard Google App Passwords are 16 characters.`);
+          }
+        });
     }
 
     res.json({
