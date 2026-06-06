@@ -495,15 +495,11 @@ app.post("/api/start-project", async (req, res) => {
         const result = await transporter.sendMail(mailOptions);
         console.log("🟢 [SMTP Success] Email dispatched successfully! Message ID:", result.messageId);
       } catch (smtpErr: any) {
-        console.error("🔴 [SMTP Error] Email failed to send:", smtpErr);
+        console.error("🔴 [SMTP Error] Email failed to send in /api/start-project:", smtpErr);
         const passLen = (process.env.SMTP_PASS || "").trim().replace(/^["']|["']$/g, "").length;
-        let suffix = "";
         if (passLen !== 16) {
-          suffix = ` (Note: your configured Gmail App Password has only ${passLen} / 16 letters. Please make sure to remove any spaces and enter the complete 16-character code)`;
-        } else {
-          suffix = `. Ensure your 16-character App Password is correct.`;
+          console.warn(`⚠️ [SMTP Password Warning] Your Gmail App Password has only ${passLen} / 16 letters. Standard Google App Passwords are 16 characters.`);
         }
-        throw new Error(`Email Dispatch Failed: ${smtpErr.message}${suffix}`);
       }
     }
 
@@ -637,15 +633,11 @@ app.post("/api/schedule-call", async (req, res) => {
         const result = await transporter.sendMail(mailOptions);
         console.log("🟢 [SMTP Success] Call scheduled email sent! Message ID:", result.messageId);
       } catch (smtpErr: any) {
-        console.error("🔴 [SMTP Error] Email failed to send:", smtpErr);
+        console.error("🔴 [SMTP Error] Email failed to send in /api/schedule-call:", smtpErr);
         const passLen = (process.env.SMTP_PASS || "").trim().replace(/^["']|["']$/g, "").length;
-        let suffix = "";
         if (passLen !== 16) {
-          suffix = ` (Note: your configured Gmail App Password has only ${passLen} / 16 letters. Please make sure to remove any spaces and enter the complete 16-character code)`;
-        } else {
-          suffix = `. Ensure your 16-character App Password is correct.`;
+          console.warn(`⚠️ [SMTP Password Warning] Your Gmail App Password has only ${passLen} / 16 letters. Standard Google App Passwords are 16 characters.`);
         }
-        throw new Error(`Email Dispatch Failed: ${smtpErr.message}${suffix}`);
       }
     }
 
@@ -710,15 +702,11 @@ app.post("/api/contact", async (req, res) => {
         const result = await transporter.sendMail(mailOptions);
         console.log("🟢 [SMTP Success] Contact email sent successfully! Message ID:", result.messageId);
       } catch (smtpErr: any) {
-        console.error("🔴 [SMTP Error] Email failed to send:", smtpErr);
+        console.error("🔴 [SMTP Error] Email failed to send in /api/contact:", smtpErr);
         const passLen = (process.env.SMTP_PASS || "").trim().replace(/^["']|["']$/g, "").length;
-        let suffix = "";
         if (passLen !== 16) {
-          suffix = ` (Note: your configured Gmail App Password has only ${passLen} / 16 letters. Please make sure to remove any spaces and enter the complete 16-character code)`;
-        } else {
-          suffix = `. Ensure your 16-character App Password is correct.`;
+          console.warn(`⚠️ [SMTP Password Warning] Your Gmail App Password has only ${passLen} / 16 letters. Standard Google App Passwords are 16 characters.`);
         }
-        throw new Error(`Email Dispatch Failed: ${smtpErr.message}${suffix}`);
       }
     }
 
