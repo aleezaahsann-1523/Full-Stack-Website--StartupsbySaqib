@@ -462,9 +462,7 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
                       onClick={handleWhatsAppTrigger}
                       className="flex-[4] bg-emerald-600 hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-900/20 text-white font-bold rounded px-4 py-3 text-xs uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer transition-all border border-emerald-500 hover:border-emerald-400 relative overflow-hidden group select-none"
                     >
-                      <span className="absolute top-0 right-0 bg-yellow-400 text-black font-mono text-[8px] font-black uppercase px-2 py-0.5 rounded-bl tracking-normal select-none">
-                        Recommended
-                      </span>
+                     
                       <MessageSquare className="w-4 h-4 text-emerald-100 group-hover:scale-110 transition-transform" />
                       <span>Submit on WhatsApp</span>
                     </button>
@@ -1216,9 +1214,7 @@ export function ScheduleCallModal({ isOpen, onClose, onSuccess }: ScheduleCallMo
                     onClick={() => handleBookingSubmit("whatsapp")}
                     className="flex-[4] bg-emerald-600 hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-990/20 text-white font-bold rounded px-4 py-3 text-xs uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer transition-all border border-emerald-500 hover:border-emerald-400 relative overflow-hidden group select-none"
                   >
-                    <span className="absolute top-0 right-0 bg-yellow-400 text-black font-mono text-[8px] font-black uppercase px-2 py-0.5 rounded-bl tracking-normal select-none">
-                      Recommended
-                    </span>
+                    
                     <MessageSquare className="w-4 h-4 text-emerald-100 group-hover:scale-110 transition-transform" />
                     <span>Reserve on WhatsApp</span>
                   </button>
