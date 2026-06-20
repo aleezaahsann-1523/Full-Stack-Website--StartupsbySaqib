@@ -1,22 +1,61 @@
 import { ServiceItem, PortfolioItem, Testimonial } from "./types";
 
+export const galleryImages = [
+  {
+    id: "g1",
+    imageUrl: "Photos/Stairs.jpg",
+    title: "Scent Solitude Product Shoot",
+    subtitle: "Aesthetic Glass Presentation"
+  },
+  {
+    id: "g2",
+    imageUrl: "Photos/systems.jpg",
+    title: "Bespoke Cine Setup",
+    subtitle: "Cinematic High-End Direction"
+  },
+  {
+    id: "g3",
+    imageUrl: "Photos/Office img.png",
+    title: "Ambiance Audio Desk",
+    subtitle: "Premium Podcast Capture"
+  },
+  {
+    id: "g4",
+    imageUrl: "Photos/infinity 2.jpg",
+    title: "High Fashion Portrait",
+    subtitle: "Boutique Brand Campaign"
+  },
+  {
+    id: "g5",
+    imageUrl: "/Photos/Infinity wall.jpg",
+    title: "Abstract Glass Form",
+    subtitle: "3D Animation Simulation"
+  },
+  {
+    id: "g6",
+    imageUrl: "/Photos/sitting.jpg",
+    title: "Creative Capture Lens",
+    subtitle: "Studio Brand Storytelling"
+  }
+];
+
 export const servicesData: ServiceItem[] = [
   {
-    id: "photoshoot",
-    title: "Photoshoot",
-    description: "Premium editorial, fashion, and visual narrative shoots matching international boutique standards.",
+    id: "product-shoot",
+    title: "Product Shoot",
+    description: "Professional commercial product photography designed for e-commerce, advertising, social media campaigns, catalogs, and brand storytelling. We create high-quality visuals that highlight product details, textures, and premium presentation.",
     iconName: "Camera"
   },
   {
-    id: "photo-editing",
-    title: "Photo Editing",
-    description: "High-end clinical retouching, frequency separation, color theory grading, and artistic compositing.",
+    id: "podcast-production",
+    title: "Podcast Production",
+    description: "End-to-end podcast production including recording, editing, audio enhancement, multi-camera setups, branding assets, and distribution-ready content.",
     iconName: "Sliders"
   },
   {
-    id: "video-shoot",
-    title: "Video Shoot",
-    description: "Multi-cam direction, cinematic commercial videography, and narrative storytelling in stunning 4K/6K.",
+    id: "video-production",
+    title: "Video Production",
+    description: "High-end 4K and 8K video production, cinematic storytelling, commercial shoots, branded content, motion graphics, VFX, color grading, and post-production services.",
     iconName: "Tv"
   },
   {
@@ -34,68 +73,74 @@ export const servicesData: ServiceItem[] = [
   {
     id: "shopify",
     title: "Shopify Store Development",
-    description: "Elite headless stores, customized Theme 2.0 implementations, subscriptions, and sub-second loading speeds.",
+    description: "Elite headless stores, customized Theme implementations, subscriptions, and sub-second loading speeds.",
     iconName: "ShoppingBag"
   },
   {
-    id: "3d-product",
-    title: "3D Product Shoot",
-    description: "Photorealistic spatial 3D renderings, mechanical explosions, particle sims, and hyper-modern item showcase animations.",
+    id: "3d-animation",
+    title: "3D Animation",
+    description: "Custom 3D animation, product visualization, CGI assets, animated commercials, explainer videos, and immersive brand experiences.",
     iconName: "Boxes"
+  },
+  {
+    id: "ads-marketing",
+    title: "Ads & Marketing",
+    description: "Strategic advertising and marketing campaigns across social media, digital platforms, paid media, content marketing, and performance-driven brand growth.",
+    iconName: "Sliders"
   }
 ];
 
 export const portfolioData: PortfolioItem[] = [
-  // Photoshoot
+  // Product Shoot
   {
     id: "p1",
-    category: "Photoshoot",
+    category: "Product Shoot",
     title: "Bin Kaab Dresses Shoot",
     imageUrl: "/Photos/p1.jpg",
     description: ""
   },
   {
     id: "p2",
-    category: "Photoshoot",
+    category: "Product Shoot",
     title: "Premium Bag Shoot",
     imageUrl: "/Photos/p2.png",
     description: ""
   },
   {
     id: "p3",
-    category: "Photoshoot",
+    category: "Product Shoot",
     title: "Scent Storm Fragrance Shoot",
     imageUrl: "/Photos/p3.png",
     description: ""
   },
 
-  // Photo Editing
+  // Podcast Production
   {
     id: "p4",
-    category: "Photo Editing",
+    category: "Podcast Production",
     title: "idiaz by ZK Perfume Shoot",
     imageUrl: "/Photos/Aquatic.jpg",
     description: ""
   },
   {
     id: "p5",
-    category: "Photo Editing",
+    category: "Podcast Production",
     title: "idiaz by Zk Fragrance",
     imageUrl: "/Photos/Aura.png",
     description: ""
   },
   {
     id: "p6",
-    category: "Photo Editing",
+    category: "Podcast Production",
     title: "Scent Storm Petal Ambrosia Fragrance",
     imageUrl: "/Photos/Petal-Ambrosia.png",
     description: ""
   },
 
-  // Video Shoot
+  // Video Production
   {
     id: "p7",
-    category: "Video Shoot",
+    category: "Video Production",
     title: "Monolith Red Cinema Capture",
     imageUrl: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=800",
     videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-hand-holding-a-professional-video-camera-42171-large.mp4",
@@ -103,7 +148,7 @@ export const portfolioData: PortfolioItem[] = [
   },
   {
     id: "p8",
-    category: "Video Shoot",
+    category: "Video Production",
     title: "Stabilized Horizon Sequences",
     imageUrl: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&q=80&w=800",
     videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-cameraman-sliding-during-a-shoot-42175-large.mp4",
@@ -111,7 +156,7 @@ export const portfolioData: PortfolioItem[] = [
   },
   {
     id: "p9",
-    category: "Video Shoot",
+    category: "Video Production",
     title: "Hyper-Ambient Studio Campaign",
     imageUrl: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=800",
     videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-man-recording-video-in-studio-with-camera-on-tripod-41611-large.mp4",
@@ -190,24 +235,24 @@ export const portfolioData: PortfolioItem[] = [
     description: "High-ticket automatic watch headless Shopify frontend with pre-orders."
   },
 
-  // 3D Product Shoot
+  // 3D Animation
   {
     id: "p19",
-    category: "3D Product Shoot",
+    category: "3D Animation",
     title: "Helios Glass Render",
     imageUrl: "https://images.unsplash.com/photo-1618005198143-e5283464405f?auto=format&fit=crop&q=80&w=800",
     description: "Spatial material shader testing of frosted refractive glass models."
   },
   {
     id: "p20",
-    category: "3D Product Shoot",
+    category: "3D Animation",
     title: "Marrow Cosmetic Mockups",
     imageUrl: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&q=80&w=800",
     description: "3D organic podium assembly under volumetric cloud atmosphere."
   },
   {
     id: "p21",
-    category: "3D Product Shoot",
+    category: "3D Animation",
     title: "Amorphous Silver Flow",
     imageUrl: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&q=80&w=800",
     description: "Simulating heavy fluid textures for physical branding mockups."

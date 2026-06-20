@@ -1107,9 +1107,9 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
                           if (lead.type === "schedule") typeBadge = "text-blue-400 bg-blue-954/30 border-blue-900/20";
                           if (lead.type === "contact") typeBadge = "text-emerald-400 bg-emerald-954/20 border-emerald-900/20";
 
-                          let statusSelectStyle = "bg-neutral-900 border-neutral-800 text-neutral-400";
+                          let statusSelectStyle = "bg-neutral-600 border-neutral-800 text-neutral-400";
                           if (activeStatus === "New") statusSelectStyle = "bg-purple-950/30 border-purple-900/30 text-purple-400 font-bold";
-                          if (activeStatus === "Contacted") statusSelectStyle = "bg-yellow-950/30 border-yellow-900/35 text-yellow-500 font-bold";
+                          if (activeStatus === "Contacted") statusSelectStyle = "bg-black border-yellow-900/35 text-yellow-500 font-bold";
                           if (activeStatus === "In Progress") statusSelectStyle = "bg-indigo-950/30 border-indigo-900/20 text-indigo-400 font-bold";
                           if (activeStatus === "Converted") statusSelectStyle = "bg-emerald-950/30 border-emerald-900/20 text-emerald-400 font-bold";
                           if (activeStatus === "Closed") statusSelectStyle = "bg-neutral-900 border-neutral-800 text-neutral-500 font-normal";

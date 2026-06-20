@@ -7,7 +7,7 @@ export interface ServiceItem {
 
 export interface PortfolioItem {
   id: string;
-  category: "Photoshoot" | "Photo Editing" | "Video Shoot" | "Video Editing" | "Web Development" | "Shopify" | "3D Product Shoot";
+  category: string;
   title: string;
   imageUrl: string;
   videoUrl?: string;

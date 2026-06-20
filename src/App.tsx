@@ -24,12 +24,15 @@ import {
   Clock,
   Sparkles,
   Send,
-  Loader2
+  Loader2,
+  Copy,
+  Check
 } from "lucide-react";
 import confetti from "canvas-confetti";
 
 import Header from "./components/Header";
 import FloatingCamera from "./components/FloatingCamera";
+import PremiumGallery from "./components/PremiumGallery";
 import { StartProjectModal, ScheduleCallModal } from "./components/Modals";
 import AboutSection from "./components/AboutSection";
 import PortfolioGrid from "./components/PortfolioGrid";
@@ -71,6 +74,23 @@ export default function App() {
   const [contactLoading, setContactLoading] = useState(false);
   const [contactSuccess, setContactSuccess] = useState(false);
   const [contactError, setContactError] = useState("");
+  const [contactMailtoUrl, setContactMailtoUrl] = useState("");
+  const [contactCopied, setContactCopied] = useState(false);
+
+  const handleCopyContactEmail = () => {
+    const emailSubject = `Startups By Saqib - Contact: ${contactSubject}`;
+    const emailBody = `Hi Saqib,\n\nI have reached out via your quick contact form:\n\nName: ${contactName}\nEmail: ${contactEmail}\nSubject: ${contactSubject}\n\nMessage:\n${contactMessage}`;
+    const fullCopypasta = `Recipient: Startupsbysaqib@gmail.com\nSubject: ${emailSubject}\n\n${emailBody}`;
+    
+    navigator.clipboard.writeText(fullCopypasta)
+      .then(() => {
+        setContactCopied(true);
+        setTimeout(() => setContactCopied(false), 2000);
+      })
+      .catch((err) => {
+        console.error("Clipboard copy failed:", err);
+      });
+  };
 
   // Map icon strings to Lucide components
   const getServiceIcon = (iconName: string) => {
@@ -138,7 +158,14 @@ export default function App() {
       const emailSubject = `Startups By Saqib - Contact: ${contactSubject}`;
       const emailBody = `Hi Saqib,\n\nI have reached out via your quick contact form:\n\nName: ${contactName}\nEmail: ${contactEmail}\nSubject: ${contactSubject}\n\nMessage:\n${contactMessage}\n\nSent via startupsbysaqib.com direct mailto link`;
       const mailtoUrl = `mailto:Startupsbysaqib@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-      window.location.href = mailtoUrl;
+      setContactMailtoUrl(mailtoUrl);
+      
+      // Best-effort automatic mailto redirection (might be blocked by sandboxes/iframes)
+      try {
+        window.location.href = mailtoUrl;
+      } catch (err) {
+        console.warn("Auto-redirected mailto blocked by browser security:", err);
+      }
 
     } catch (err) {
       console.error(err);
@@ -214,7 +241,7 @@ export default function App() {
                 <span className="block text-4xl sm:text-5xl font-light italic serif text-white opacity-90 font-serif">
                   Crafting
                 </span>
-                <span className="block text-5xl sm:text-6xl lg:text-7xl font-sans font-black uppercase tracking-tight text-[#F5F5F5] leading-none mt-2">
+                <span className="block text-4xl sm:text-6xl lg:text-7xl font-sans font-black uppercase tracking-tight text-[#F5F5F5] leading-none mt-2">
                   Extraordinary
                 </span>
                 <span className="block text-4xl sm:text-6xl lg:text-7xl font-sans font-bold uppercase tracking-tight leading-none mt-1.5 text-stroke-white text-transparent">
@@ -223,7 +250,7 @@ export default function App() {
               </h1>
             </div>
 
-           
+
             {/* Buttons: Conversion triggers */}
             <div className="mt-12 flex flex-col sm:flex-row gap-6">
               <button
@@ -248,7 +275,7 @@ export default function App() {
             <div className="pt-8 border-t border-white/5 flex items-center gap-8 text-[10px] font-mono text-neutral-500">
               <div className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-ping" />
-                <span>ACTIVE CAMPAIGNS: ME & APAC</span>
+                <span>ACTIVE now: SBS Team</span>
               </div>
               <div>
                 <span>EST. Lahore, PK</span>
@@ -257,7 +284,7 @@ export default function App() {
           </div>
 
           {/* Hero Right Side: Animated 3D Floating Camera */}
-          <div className="lg:col-span-6 flex items-center justify-center relative w-full min-h-[580px] sm:min-h-[660px] md:min-h-[740px] lg:min-h-[820px]">
+          <div className="lg:col-span-6 flex items-center justify-center relative w-full min-h-[240px] sm:min-h-[290px] md:min-h-[340px] lg:min-h-[700px] mt-4 lg:mt-0">
             <FloatingCamera />
 
             {/* Floating Meta Info Widget */}
@@ -274,13 +301,15 @@ export default function App() {
         </div>
       </section>
 
-      {/* 2. SERVICES SECTION (Hover cards of all 7 capabilities with custom luxurious beige background and black shadow cards) */}
+      {/* Modern Premium Production Gallery */}
+      <PremiumGallery />
+
+      {/* 2. SERVICES SECTION (Hover cards of all 8 capabilities with custom luxurious beige background and black shadow cards) */}
       <section id="services" className="pt-10 pb-24 md:pt-14 md:pb-32 bg-[#FAF8F5] text-[#111111] overflow-hidden font-sans border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-6">
           
           {/* Section Heading */}
           <div className="mb-16 md:mb-20 text-left">
-            
             <h2 className="font-serif text-4xl md:text-5xl font-bold italic tracking-wide mt-2 text-neutral-900">
               Capabilities
             </h2>
@@ -339,13 +368,9 @@ export default function App() {
           
           {/* Header */}
           <div className="mb-16 md:mb-24 text-left">
-           
             <h2 className="font-serif text-4xl md:text-5xl font-bold italic tracking-wide mt-2 text-[#111111]">
               How We Work
             </h2>
-            <p className="text-xs text-[#111111] max-w-sm font-mono mt-3">
-               4 PHASE PIPELINE DESIGNED FOR EXPEDIENT DELIVERY 
-            </p>
           </div>
 
           {/* Timeline Grid layout */}
@@ -538,9 +563,10 @@ export default function App() {
                 <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Find Our Channels</span>
                 <div className="flex gap-3">
                   {[
-                    { id: "facebook", icon: <Facebook className="w-4 h-4" />, url: "https://www.facebook.com/share/1CWLtzsPT1/" },
-                    { id: "instagram", icon: <Instagram className="w-4 h-4" />, url: "https://www.instagram.com/startupsbysaqib?igsh=MTd2ZDY0bHZsd3AydQ==" },
-                  
+                    { id: "facebook", icon: <Facebook className="w-4 h-4" />, url: "https://facebook.com" },
+                    { id: "instagram", icon: <Instagram className="w-4 h-4" />, url: "https://instagram.com" },
+                    { id: "linkedin", icon: <Linkedin className="w-4 h-4" />, url: "https://linkedin.com" },
+                    { id: "youtube", icon: <Youtube className="w-4 h-4" />, url: "https://youtube.com" }
                   ].map((soc) => (
                     <a
                       id={`social-icon-${soc.id}`}
@@ -557,7 +583,7 @@ export default function App() {
                   {/* Styled solid TikTok Icon */}
                   <a
                     id="social-icon-tiktok"
-                    href="https://www.tiktok.com/@startupsbysaqib?_r=1&_t=ZS-96vjqAaBePy"
+                    href="https://tiktok.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-10 h-10 border border-neutral-850 hover:border-neutral-700 bg-neutral-900/20 hover:bg-white hover:text-black rounded-full flex items-center justify-center text-neutral-400 text-xs font-mono font-extrabold uppercase transition-all cursor-pointer"
@@ -680,24 +706,68 @@ export default function App() {
                   <div className="space-y-1.5">
                     <h4 className="font-serif text-2xl font-light text-white">Transmission Prepared</h4>
                     <p className="text-xs text-neutral-400 max-w-sm mx-auto leading-relaxed">
-                      Thank you, <span className="text-white font-medium">{contactName}</span>. Your contact form has been generated and ready for direct dispatch to <span className="text-white font-semibold">Startupsbysaqib@gmail.com</span> on your device.
+                      Thank you, <span className="text-white font-medium">{contactName}</span>. Your details are saved in Saqib's startup database!
+                    </p>
+                    <p className="text-[10px] text-neutral-500 max-w-xs mx-auto leading-normal text-center">
+                      *Note: If your local mail application didn't open automatically (which browsers block inside sandbox previews), you can instantly copy the pre-filled email draft or use WhatsApp.*
                     </p>
                   </div>
 
                   {/* Immediate Double Send fallback */}
-                  <div className="p-4 bg-neutral-950 border border-neutral-850 rounded-xl space-y-3.5 max-w-sm mx-auto">
-                    <span className="font-mono text-[9px] text-neutral-500 tracking-widest uppercase">Direct Lead Mirror</span>
-                    <p className="text-[11px] text-neutral-400 leading-normal">
-                      Connect on WhatsApp instantly so Saqib replies to your questions in minutes.
-                    </p>
-                    <button
-                      id="btn-success-contact-wa"
-                      onClick={triggerContactWhatsApp}
-                      className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold rounded-lg py-2 text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
-                    >
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      Verify on WhatsApp Chat
-                    </button>
+                  <div className="p-4 bg-neutral-950 border border-neutral-850 rounded-xl space-y-3.5 max-w-sm mx-auto text-start">
+                    <span className="font-mono text-[9px] text-neutral-500 tracking-widest uppercase block border-b border-neutral-900 pb-1.5">Direct Lead Mirror</span>
+                    
+                    <div>
+                      <p className="text-[11px] text-neutral-400 leading-normal mb-2">
+                        <strong>WhatsApp Option:</strong> Connect on WhatsApp instantly so Saqib replies to your questions in minutes.
+                      </p>
+                      <button
+                        id="btn-success-contact-wa"
+                        onClick={triggerContactWhatsApp}
+                        className="w-full bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg py-2 text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        Shoot via WhatsApp
+                      </button>
+                    </div>
+
+                    <div className="pt-2 border-t border-neutral-900 space-y-2">
+                      <p className="text-[11px] text-neutral-400 leading-normal">
+                        <strong>Email Option:</strong> Deliver manually to <code className="text-neutral-300 font-mono">startupsbysaqib@gmail.com</code>:
+                      </p>
+                      <div className="flex flex-col sm:flex-row gap-1.5">
+                        {contactMailtoUrl && (
+                          <a
+                            id="btn-success-contact-email-backup"
+                            href={contactMailtoUrl}
+                            className="flex-1 bg-neutral-900 hover:bg-neutral-850 text-neutral-300 border border-neutral-800 rounded-lg py-2 text-[10px] uppercase font-bold tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                            title="Open in your default email client (requires mail client installed on your computer)"
+                          >
+                            <Mail className="w-3.5 h-3.5 text-neutral-450" />
+                            Open Draft App
+                          </a>
+                        )}
+                        <button
+                          id="btn-copy-contact-email-text"
+                          type="button"
+                          onClick={handleCopyContactEmail}
+                          className="flex-1 bg-purple-950/45 hover:bg-purple-900 text-purple-200 border border-purple-900/60 rounded-lg py-2 text-[10px] uppercase font-bold tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                          title="Click to copy fully filled email body to clipboard so you can paste it into web Gmail/Outlook directly."
+                        >
+                          {contactCopied ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-emerald-400" />
+                              Copied Draft!
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5 text-purple-400" />
+                              Copy Email Text
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
                   </div>
 
                   <button
@@ -732,9 +802,11 @@ export default function App() {
             <div className="col-span-1 md:col-span-4 space-y-4">
               <div className="flex flex-col select-none leading-none">
                 <span className="font-serif text-2xl font-bold tracking-wider text-white uppercase">
-                  Startups by Saqib
+                  Saqib
                 </span>
-                
+                <span className="font-mono text-[9px] text-neutral-500 tracking-[0.25em] uppercase mt-0.5">
+                  Startups
+                </span>
               </div>
               <p className="text-xs text-neutral-500 leading-relaxed font-light max-w-xs">
                 Premium services agency curating high-fashion photography campaigns, custom API web engineering, and Shopify Theme 2.0 architectures for high-ticket startups.
@@ -762,7 +834,7 @@ export default function App() {
             <div className="col-span-1 md:col-span-3 space-y-3.5">
               <span className="font-mono text-[9px] tracking-widest text-[#D9D9D9] uppercase block">Capabilities</span>
               <div className="flex flex-col gap-2 text-xs">
-                {["Photoshoot", "Photo Editing", "Video Shoot", "Video Editing", "Custom Web Development", "Shopify Setup Development", "3D Photo Shoot"].map((cap) => (
+                {["Photoshoot Campaigning", "Fine Retouching (Photo)", "Video Shoot (RED Cinema)", "VFX & Video Editing", "NextJS/Vite Web Dev", "Shopify Setup Development", "3D Geometric Rendering"].map((cap) => (
                   <button
                     id={`footer-cap-${cap.replace(/\s+/g, "-")}`}
                     key={cap}
@@ -810,6 +882,11 @@ export default function App() {
               </button>
             </div>
 
+            <div className="flex gap-4">
+              <a id="footer-terms" href="#" className="hover:text-neutral-400">Terms of Brief</a>
+              <a id="footer-privacy" href="#" className="hover:text-neutral-400">Privacy Policy</a>
+              <a id="footer-branding" href="#" className="hover:text-neutral-400">Fine Art License</a>
+            </div>
           </div>
 
         </div>

@@ -29,6 +29,22 @@ export default function FloatingCamera() {
     mouseRef.current = { x: 0, y: 0 };
   };
 
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length === 0) return;
+    const touch = e.touches[0];
+    const rect = e.currentTarget.getBoundingClientRect();
+    // Normalize coordinates from -0.5 to 0.5
+    const x = (touch.clientX - rect.left) / rect.width - 0.5;
+    const y = (touch.clientY - rect.top) / rect.height - 0.5;
+    mouseRef.current = { x, y };
+    isHoveringRef.current = true;
+  };
+
+  const handleTouchEnd = () => {
+    isHoveringRef.current = false;
+    mouseRef.current = { x: 0, y: 0 };
+  };
+
   useEffect(() => {
     if (!mountRef.current) return;
 
@@ -912,9 +928,12 @@ export default function FloatingCamera() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1.8, ease: "easeOut" }}
-      className="relative w-full h-[540px] md:h-[640px] flex items-center justify-center overflow-hidden py-12 md:py-0 cursor-pointer pl-4 sm:pl-8 md:pl-16 lg:pl-20 xl:pl-28"
+      className="relative w-full h-[300px] sm:h-[400px] md:h-[500px] lg:h-[640px] flex items-center justify-center overflow-hidden py-4 sm:py-8 lg:py-0 cursor-pointer pl-0 lg:pl-16 xl:pl-24"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchEnd}
     >
       {/* High-fidelity flash burst HTML overlay covering the hero component */}
       <div 

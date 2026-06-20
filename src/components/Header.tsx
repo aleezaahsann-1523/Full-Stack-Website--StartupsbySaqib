@@ -33,7 +33,8 @@ export default function Header({ onStartProject, onScheduleCall }: HeaderProps) 
       for (const link of navLinks) {
         const el = document.getElementById(link.id);
         if (el) {
-          const top = el.offsetTop;
+          const rect = el.getBoundingClientRect();
+          const top = rect.top + window.scrollY;
           const height = el.offsetHeight;
           if (scrollPos >= top && scrollPos < top + height) {
             setActiveSection(link.id);
@@ -50,15 +51,22 @@ export default function Header({ onStartProject, onScheduleCall }: HeaderProps) 
   }, []);
 
   const scrollToSection = (id: string) => {
+    // 1. Instantly close mobile menu to prevent animation layout shifts from breaking scroll calculation
     setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      // Offset for sticky header
-      const yOffset = -80;
-      const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-      setActiveSection(id);
-    }
+    
+    // 2. Schedule scroll to execute cleanly once layout has settled
+    setTimeout(() => {
+      const element = document.getElementById(id);
+      if (element) {
+        // Offset for sticky header
+        const yOffset = -80;
+        const rect = element.getBoundingClientRect();
+        const y = rect.top + window.scrollY + yOffset;
+        
+        setActiveSection(id);
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    }, 85);
   };
 
   return (
@@ -81,7 +89,7 @@ export default function Header({ onStartProject, onScheduleCall }: HeaderProps) 
               src="/Photos/logo.png"
               alt="Startups By Saqib"
               referrerPolicy="no-referrer"
-              className="h-9 w-auto max-w-[140px] sm:h-10 sm:max-w-[160px] object-contain select-none transition-transform duration-300 hover:scale-[1.03]"
+              className="h-14 sm:h-18 md:h-20 w-auto max-w-[200px] sm:max-w-[250px] md:max-w-[290px] object-contain select-none transition-transform duration-300 hover:scale-[1.03]"
             />
           </div>
         </div>
@@ -116,7 +124,7 @@ export default function Header({ onStartProject, onScheduleCall }: HeaderProps) 
           <button
             id="btn-header-call"
             onClick={onScheduleCall}
-            aria-label="Schedule briefing meeting"
+            aria-label="Schedule a call"
             className="bg-white hover:bg-[#D9D9D9] text-black font-bold text-[11px] uppercase tracking-widest px-6 py-3 rounded-none shadow-md cursor-pointer transition-all flex items-center gap-1.5"
           >
             <Calendar className="w-3.5 h-3.5" />
