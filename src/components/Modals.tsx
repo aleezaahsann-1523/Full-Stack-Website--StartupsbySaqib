@@ -1,6 +1,10 @@
 import React, { useState, FormEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
+<<<<<<< HEAD
 import { X, Calendar as CalendarIcon, Clock, Send, MessageSquare, DollarSign, CheckCircle2, Loader2, Sparkles, AlertTriangle, Mail, Copy, Check } from "lucide-react";
+=======
+import { X, Calendar as CalendarIcon, Clock, Send, MessageSquare, DollarSign, CheckCircle2, Loader2, Sparkles, AlertTriangle, Mail } from "lucide-react";
+>>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
 import confetti from "canvas-confetti";
 import { formatWhatsAppProject, formatWhatsAppSchedule, triggerWhatsAppRedirect } from "@/src/utils";
 
@@ -40,8 +44,12 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
     "Video Editing",
     "Web Development",
     "Shopify Store Development",
+<<<<<<< HEAD
     "3D Animation",
     "Ads & Marketing"
+=======
+    "3D Product Shoot"
+>>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
   ];
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -151,6 +159,20 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
       setShowFlash(true);
       onSuccess();
 
+<<<<<<< HEAD
+=======
+      // Open email backup window
+      const emailSubject = `Startups By Saqib - Project Proposal: ${finalCategory}`;
+      const emailBody = `Hi Saqib,\n\nI would like to start a project with you:\n\nClient Name: ${firstName} ${lastName}\nEmail: ${email}\nPhone: ${formattedPhone} (${selectedCountry.name})\nBest reach time: ${preferTime || "Not Specified"}\nCategories Chosen: ${finalCategory}\nEstimated Budget: ${budget}\n\nRequirements:\n${requirements || "No additional requirements specified."}\n\nSent via startupsbysaqib.com direct mailto link`;
+      const mailtoUrl = `mailto:Startupsbysaqib@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      setGeneratedMailtoUrl(mailtoUrl);
+      try {
+        window.location.href = mailtoUrl;
+      } catch (err) {
+        console.warn("Auto-mailto redirect blocked by browser sandbox:", err);
+      }
+
+>>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
     } catch (err) {
       console.error(err);
       setErrors({
@@ -460,8 +482,27 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
                     />
                   </div>
 
+<<<<<<< HEAD
                   {/* Unified Reserve Button */}
                   <div className="pt-4">
+=======
+                  {/* Submission Priority Options (WhatsApp Reordered as Primary & Visually Highlighted, Email as Sleek Secondary) */}
+                  <div className="pt-2.5 flex flex-col sm:flex-row gap-2.5">
+                    {/* WhatsApp (First & Primary, Visually Highlighted) */}
+                    <button
+                      id="btn-whatsapp-project"
+                      type="button"
+                      disabled={loading}
+                      onClick={handleWhatsAppTrigger}
+                      className="flex-[4] bg-emerald-600 hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-900/20 text-white font-bold rounded px-4 py-3 text-xs uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer transition-all border border-emerald-500 hover:border-emerald-400 relative overflow-hidden group select-none"
+                    >
+                     
+                      <MessageSquare className="w-4 h-4 text-emerald-100 group-hover:scale-110 transition-transform" />
+                      <span>Submit on WhatsApp</span>
+                    </button>
+
+                    {/* Email (Second Option) */}
+>>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
                     <button
                       id="btn-submit-project"
                       type="submit"
@@ -488,7 +529,54 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
                     </p>
                   </div>
 
+<<<<<<< HEAD
                   <div className="pt-4">
+=======
+                  <div className="p-3.5 bg-neutral-950 border border-neutral-800 rounded-none space-y-2 max-w-sm mx-auto">
+                    <p className="text-[9px] uppercase tracking-wider text-neutral-500 font-mono">
+                      High Conversion Connection
+                    </p>
+                    <p className="text-[11px] text-neutral-400 leading-relaxed">
+                      Want instant premium priority? Tap below to open our priority WhatsApp connection to CEO Saqib.
+                    </p>
+                    <button
+                      id="btn-success-whatsapp-project"
+                      onClick={() => {
+                        const finalCategory = selectedServices.join(", ");
+                        const formattedPhone = selectedCountry.dialCode ? `${selectedCountry.dialCode} ${phone}` : phone;
+                        const msg = formatWhatsAppProject({ 
+                          firstName, 
+                          lastName, 
+                          email, 
+                          category: finalCategory, 
+                          budget, 
+                          requirements,
+                          phone: formattedPhone,
+                          country: selectedCountry.name,
+                          preferTime,
+                          contactPriority: "WhatsApp"
+                        });
+                        triggerWhatsAppRedirect(msg);
+                      }}
+                      className="w-full bg-green-600 hover:bg-green-700 text-white font-bold rounded-none py-2 text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      Connect via WhatsApp
+                    </button>
+                    {generatedMailtoUrl && (
+                      <a
+                        id="btn-success-project-email-backup"
+                        href={generatedMailtoUrl}
+                        className="w-full bg-neutral-900 hover:bg-neutral-850 text-neutral-300 border border-neutral-800 rounded-none py-2 text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors mt-2 font-semibold animate-pulse"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-neutral-450" />
+                        Draft Email (Backup Option)
+                      </a>
+                    )}
+                  </div>
+
+                  <div className="pt-2">
+>>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
                     <button
                       id="btn-close-project-success"
                       onClick={onClose}
@@ -1202,7 +1290,52 @@ export function ScheduleCallModal({ isOpen, onClose, onSuccess }: ScheduleCallMo
                   </p>
                 </div>
 
+<<<<<<< HEAD
                 <div className="pt-4">
+=======
+                <div className="p-3.5 bg-neutral-950 border border-neutral-800 rounded-none space-y-2 max-w-sm mx-auto">
+                  <p className="text-[9px] uppercase tracking-wider text-neutral-500 font-mono">
+                    Direct Calendar Lock-in
+                  </p>
+                  <p className="text-[11px] text-neutral-400 leading-relaxed">
+                    Avoid booking collision. Tap below to instantly lock this slot in with Saqib directly via WhatsApp.
+                  </p>
+                  <button
+                    id="btn-success-whatsapp-schedule"
+                    onClick={() => {
+                      const formattedPhone = selectedCountry.dialCode ? `${selectedCountry.dialCode} ${phone}` : phone;
+                      const msg = formatWhatsAppSchedule({ 
+                        name, 
+                        email, 
+                        date, 
+                        time, 
+                        notes,
+                        phone: formattedPhone,
+                        country: selectedCountry.name,
+                        preferTime,
+                        contactPriority: "WhatsApp"
+                      });
+                      triggerWhatsAppRedirect(msg);
+                    }}
+                    className="w-full bg-green-600 hover:bg-green-700 text-white font-bold rounded-none py-2 text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    Lock on WhatsApp
+                  </button>
+                  {generatedMailtoUrl && (
+                    <a
+                      id="btn-success-schedule-email-backup"
+                      href={generatedMailtoUrl}
+                      className="w-full bg-neutral-900 hover:bg-neutral-850 text-neutral-300 border border-neutral-800 rounded-none py-2 text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors mt-2 font-semibold animate-pulse"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-neutral-450" />
+                      Draft Email (Backup Option)
+                    </a>
+                  )}
+                </div>
+
+                <div className="pt-2">
+>>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
                   <button
                     id="btn-close-schedule-success"
                     onClick={onClose}

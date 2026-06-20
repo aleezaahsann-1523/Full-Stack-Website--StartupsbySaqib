@@ -75,6 +75,7 @@ export default function App() {
   const [contactSuccess, setContactSuccess] = useState(false);
   const [contactError, setContactError] = useState("");
   const [contactMailtoUrl, setContactMailtoUrl] = useState("");
+<<<<<<< HEAD
   const [contactCopied, setContactCopied] = useState(false);
 
   const handleCopyContactEmail = () => {
@@ -91,6 +92,8 @@ export default function App() {
         console.error("Clipboard copy failed:", err);
       });
   };
+=======
+>>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
 
   // Map icon strings to Lucide components
   const getServiceIcon = (iconName: string) => {
@@ -250,7 +253,10 @@ export default function App() {
               </h1>
             </div>
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
             {/* Buttons: Conversion triggers */}
             <div className="mt-12 flex flex-col sm:flex-row gap-6">
               <button
@@ -368,9 +374,17 @@ export default function App() {
           
           {/* Header */}
           <div className="mb-16 md:mb-24 text-left">
+<<<<<<< HEAD
             <h2 className="font-serif text-4xl md:text-5xl font-bold italic tracking-wide mt-2 text-[#111111]">
               How We Work
             </h2>
+=======
+            
+            <h2 className="font-serif text-4xl md:text-5xl font-bold italic tracking-wide mt-2 text-[#111111]">
+              How We Work
+            </h2>
+          
+>>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
           </div>
 
           {/* Timeline Grid layout */}
@@ -714,6 +728,7 @@ export default function App() {
                   </div>
 
                   {/* Immediate Double Send fallback */}
+<<<<<<< HEAD
                   <div className="p-4 bg-neutral-950 border border-neutral-850 rounded-xl space-y-3.5 max-w-sm mx-auto text-start">
                     <span className="font-mono text-[9px] text-neutral-500 tracking-widest uppercase block border-b border-neutral-900 pb-1.5">Direct Lead Mirror</span>
                     
@@ -768,6 +783,31 @@ export default function App() {
                         </button>
                       </div>
                     </div>
+=======
+                  <div className="p-4 bg-neutral-950 border border-neutral-850 rounded-xl space-y-3.5 max-w-sm mx-auto">
+                    <span className="font-mono text-[9px] text-neutral-500 tracking-widest uppercase">Direct Lead Mirror</span>
+                    <p className="text-[11px] text-neutral-400 leading-normal">
+                      Connect on WhatsApp instantly so Saqib replies to your questions in minutes.
+                    </p>
+                    <button
+                      id="btn-success-contact-wa"
+                      onClick={triggerContactWhatsApp}
+                      className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold rounded-lg py-2 text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      Verify on WhatsApp Chat
+                    </button>
+                    {contactMailtoUrl && (
+                      <a
+                        id="btn-success-contact-email-backup"
+                        href={contactMailtoUrl}
+                        className="w-full bg-neutral-900 hover:bg-neutral-850 text-neutral-300 border border-neutral-800 rounded-lg py-2 text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors font-semibold"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-neutral-450" />
+                        Draft Email (Backup Option)
+                      </a>
+                    )}
+>>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
                   </div>
 
                   <button
