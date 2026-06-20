@@ -1,10 +1,8 @@
 import React, { useState, FormEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
-<<<<<<< HEAD
+
 import { X, Calendar as CalendarIcon, Clock, Send, MessageSquare, DollarSign, CheckCircle2, Loader2, Sparkles, AlertTriangle, Mail, Copy, Check } from "lucide-react";
-=======
-import { X, Calendar as CalendarIcon, Clock, Send, MessageSquare, DollarSign, CheckCircle2, Loader2, Sparkles, AlertTriangle, Mail } from "lucide-react";
->>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
+
 import confetti from "canvas-confetti";
 import { formatWhatsAppProject, formatWhatsAppSchedule, triggerWhatsAppRedirect } from "@/src/utils";
 
@@ -44,12 +42,9 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
     "Video Editing",
     "Web Development",
     "Shopify Store Development",
-<<<<<<< HEAD
     "3D Animation",
-    "Ads & Marketing"
-=======
+    "Ads & Marketing",
     "3D Product Shoot"
->>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
   ];
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -159,8 +154,7 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
       setShowFlash(true);
       onSuccess();
 
-<<<<<<< HEAD
-=======
+
       // Open email backup window
       const emailSubject = `Startups By Saqib - Project Proposal: ${finalCategory}`;
       const emailBody = `Hi Saqib,\n\nI would like to start a project with you:\n\nClient Name: ${firstName} ${lastName}\nEmail: ${email}\nPhone: ${formattedPhone} (${selectedCountry.name})\nBest reach time: ${preferTime || "Not Specified"}\nCategories Chosen: ${finalCategory}\nEstimated Budget: ${budget}\n\nRequirements:\n${requirements || "No additional requirements specified."}\n\nSent via startupsbysaqib.com direct mailto link`;
@@ -172,7 +166,6 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
         console.warn("Auto-mailto redirect blocked by browser sandbox:", err);
       }
 
->>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
     } catch (err) {
       console.error(err);
       setErrors({
@@ -302,7 +295,7 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
                       />
-                      {errors.lastName && <p className="text-red-405 text-[10px] mt-0.5">{errors.lastName}</p>}
+                      {errors.lastName && <p className="text-red-400 text-[10px] mt-0.5">{errors.lastName}</p>}
                     </div>
                   </div>
 
@@ -482,10 +475,6 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
                     />
                   </div>
 
-<<<<<<< HEAD
-                  {/* Unified Reserve Button */}
-                  <div className="pt-4">
-=======
                   {/* Submission Priority Options (WhatsApp Reordered as Primary & Visually Highlighted, Email as Sleek Secondary) */}
                   <div className="pt-2.5 flex flex-col sm:flex-row gap-2.5">
                     {/* WhatsApp (First & Primary, Visually Highlighted) */}
@@ -496,13 +485,11 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
                       onClick={handleWhatsAppTrigger}
                       className="flex-[4] bg-emerald-600 hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-900/20 text-white font-bold rounded px-4 py-3 text-xs uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer transition-all border border-emerald-500 hover:border-emerald-400 relative overflow-hidden group select-none"
                     >
-                     
                       <MessageSquare className="w-4 h-4 text-emerald-100 group-hover:scale-110 transition-transform" />
                       <span>Submit on WhatsApp</span>
                     </button>
 
                     {/* Email (Second Option) */}
->>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
                     <button
                       id="btn-submit-project"
                       type="submit"
@@ -529,9 +516,6 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
                     </p>
                   </div>
 
-<<<<<<< HEAD
-                  <div className="pt-4">
-=======
                   <div className="p-3.5 bg-neutral-950 border border-neutral-800 rounded-none space-y-2 max-w-sm mx-auto">
                     <p className="text-[9px] uppercase tracking-wider text-neutral-500 font-mono">
                       High Conversion Connection
@@ -576,7 +560,6 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
                   </div>
 
                   <div className="pt-2">
->>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
                     <button
                       id="btn-close-project-success"
                       onClick={onClose}
@@ -623,6 +606,20 @@ export function ScheduleCallModal({ isOpen, onClose, onSuccess }: ScheduleCallMo
   const [showFlash, setShowFlash] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  // Country logic
+  const countries = [
+    { code: "PK", name: "Pakistan", flag: "🇵🇰", dialCode: "+92" },
+    { code: "US", name: "United States", flag: "🇺🇸", dialCode: "+1" },
+    { code: "GB", name: "United Kingdom", flag: "🇬🇧", dialCode: "+44" },
+    { code: "AE", name: "United Arab Emirates", flag: "🇦🇪", dialCode: "+971" },
+    { code: "SA", name: "Saudi Arabia", flag: "🇸🇦", dialCode: "+966" },
+    { code: "CA", name: "Canada", flag: "🇨🇦", dialCode: "+1" },
+    { code: "DE", name: "Germany", flag: "🇩🇪", dialCode: "+49" },
+    { code: "AU", name: "Australia", flag: "🇦🇺", dialCode: "+61" },
+    { code: "GLOBAL", name: "Other", flag: "🌎", dialCode: "" },
+  ];
+  const [selectedCountry, setSelectedCountry] = useState(countries[0]);
+
   const handleCopyScheduleEmail = () => {
     const formattedPhone = selectedCountry.dialCode ? `${selectedCountry.dialCode} ${phone}` : phone;
     const emailSubject = `Startups By Saqib - Booking Briefing: ${date} at ${time}`;
@@ -638,20 +635,6 @@ export function ScheduleCallModal({ isOpen, onClose, onSuccess }: ScheduleCallMo
         console.error("Copy failed", err);
       });
   };
-
-  // Country logic
-  const countries = [
-    { code: "PK", name: "Pakistan", flag: "🇵🇰", dialCode: "+92" },
-    { code: "US", name: "United States", flag: "🇺🇸", dialCode: "+1" },
-    { code: "GB", name: "United Kingdom", flag: "🇬🇧", dialCode: "+44" },
-    { code: "AE", name: "United Arab Emirates", flag: "🇦🇪", dialCode: "+971" },
-    { code: "SA", name: "Saudi Arabia", flag: "🇸🇦", dialCode: "+966" },
-    { code: "CA", name: "Canada", flag: "🇨🇦", dialCode: "+1" },
-    { code: "DE", name: "Germany", flag: "🇩🇪", dialCode: "+49" },
-    { code: "AU", name: "Australia", flag: "🇦🇺", dialCode: "+61" },
-    { code: "GLOBAL", name: "Other", flag: "🌎", dialCode: "" },
-  ];
-  const [selectedCountry, setSelectedCountry] = useState(countries[0]);
 
   // Calendar toggle and layout helper state
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
@@ -1252,15 +1235,13 @@ export function ScheduleCallModal({ isOpen, onClose, onSuccess }: ScheduleCallMo
                   <label id="lbl-schedule-notes" className="block text-[10px] uppercase tracking-wider text-neutral-400">Discussion Notes (Optional)</label>
                   <textarea
                     id="textarea-schedule-notes"
-                    rows={1.5}
+                    rows={2}
                     className="w-full bg-neutral-950 border border-neutral-800 rounded-sm px-3 py-1.5 text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition-colors text-xs resize-none"
                     placeholder="Topics you want addressed..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                   />
                 </div>
-
-
 
                 {/* Unified Reserve Button */}
                 <div className="pt-4">
@@ -1290,9 +1271,6 @@ export function ScheduleCallModal({ isOpen, onClose, onSuccess }: ScheduleCallMo
                   </p>
                 </div>
 
-<<<<<<< HEAD
-                <div className="pt-4">
-=======
                 <div className="p-3.5 bg-neutral-950 border border-neutral-800 rounded-none space-y-2 max-w-sm mx-auto">
                   <p className="text-[9px] uppercase tracking-wider text-neutral-500 font-mono">
                     Direct Calendar Lock-in
@@ -1335,7 +1313,6 @@ export function ScheduleCallModal({ isOpen, onClose, onSuccess }: ScheduleCallMo
                 </div>
 
                 <div className="pt-2">
->>>>>>> 4acf74d83dec1259099b9dbb23f6dc9b5b9d9fad
                   <button
                     id="btn-close-schedule-success"
                     onClick={onClose}
