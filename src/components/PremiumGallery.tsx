@@ -43,10 +43,10 @@ export default function PremiumGallery() {
 
   // High-fidelity fallback images matching NextSpace design concept
   const fallbacks = {
-    leftVertical: "Photos/Stairs.jpg",
+    leftVertical: "Photos/infinity 2.jpg",
     topCenterSmall: "Photos/systems.jpg",
     mainCenterLarge: "Photos/Office img.png",
-    rightVertical: "Photos/infinity 2.jpg",
+    rightVertical: "Photos/Stairs.jpg",
     bottomCenter: "/Photos/Infinity wall.jpg",
     bottomRight: "/Photos/sitting.jpg"
   };
