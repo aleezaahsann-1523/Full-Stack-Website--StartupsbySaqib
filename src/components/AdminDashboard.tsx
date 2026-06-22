@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import * as XLSX from "xlsx";
+const API_URL = import.meta.env.VITE_API_URL;
 import { 
   Lock, 
   Unlock, 
@@ -118,14 +119,14 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
     setSmtpLoading(true);
     setSmtpTestResult(null);
     try {
-      const res = await fetch("/api/admin/smtp-test", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-key": savedPasscode,
-        },
-        body: JSON.stringify({ email: testEmailAddress }),
-      });
+      const res = await fetch(`${API_URL}/api/admin/smtp-test`, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "x-admin-key": savedPasscode,
+  },
+  body: JSON.stringify({ email: testEmailAddress }),
+});
       const data = await res.json();
       setSmtpTestResult({
         success: res.ok && data.success,
@@ -168,11 +169,11 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
     setAuthError("");
     try {
       // Fetch leads with passcode header to authenticate
-      const leadsRes = await fetch("/api/leads", {
-        headers: {
-          "x-admin-key": codeToVerify,
-        }
-      });
+     const leadsRes = await fetch(`${API_URL}/api/leads`, {
+  headers: {
+    "x-admin-key": codeToVerify,
+  }
+});
 
       if (leadsRes.ok) {
         const leadsData = await leadsRes.json();
@@ -182,7 +183,7 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
         localStorage.setItem("saqib_admin_passcode", codeToVerify);
         
         // Fetch unavailable dates
-        const datesRes = await fetch("/api/unavailable-dates");
+        const datesRes = await fetch(`${import.meta.env.VITE_API_URL}/api/unavailable-dates`);
         if (datesRes.ok) {
           const datesData = await datesRes.json();
           setBlockedDates(Array.isArray(datesData.dates) ? datesData.dates : (Array.isArray(datesData) ? datesData : []));
@@ -216,7 +217,9 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
 
   const handleLogout = async () => {
     try {
-      await fetch("/admin/logout", { method: "POST" });
+    await fetch(`${API_URL}/admin/logout`, {
+  method: "POST"
+});
     } catch (e) {}
     localStorage.removeItem("saqib_admin_passcode");
     setPasscode("");
@@ -227,7 +230,7 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
   // Helper to re-fetch dates cleanly
   const fetchUnavailableDates = async () => {
     try {
-      const datesRes = await fetch("/api/unavailable-dates");
+      const datesRes = await fetch(`${API_URL}/api/unavailable-dates`);
       if (datesRes.ok) {
         const datesData = await datesRes.json();
         setBlockedDates(Array.isArray(datesData.dates) ? datesData.dates : (Array.isArray(datesData) ? datesData : []));
@@ -245,14 +248,18 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
     setBlockingLoading(true);
     try {
       const activeCode = localStorage.getItem("saqib_admin_passcode") || "";
-      const res = await fetch("/api/unavailable-dates", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-key": activeCode
-        },
-        body: JSON.stringify({ date: newBlockedDate, blockedEntirely: true, slots: [] })
-      });
+      const res = await fetch(`${API_URL}/api/unavailable-dates`, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "x-admin-key": activeCode
+  },
+  body: JSON.stringify({
+    date: newBlockedDate,
+    blockedEntirely: true,
+    slots: []
+  })
+});
 
       if (res.ok) {
         setNewBlockedDate("");
@@ -273,14 +280,14 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
   const handleUnblockDate = async (dateStr: string) => {
     try {
       const activeCode = localStorage.getItem("saqib_admin_passcode") || "";
-      const res = await fetch("/api/unavailable-dates", {
-        method: "DELETE",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-key": activeCode
-        },
-        body: JSON.stringify({ date: dateStr })
-      });
+     const res = await fetch(`${API_URL}/api/unavailable-dates`, {
+  method: "DELETE",
+  headers: {
+    "Content-Type": "application/json",
+    "x-admin-key": activeCode
+  },
+  body: JSON.stringify({ date: dateStr })
+});
 
       if (res.ok) {
         showToast(`Successfully unblocked date: ${dateStr}`);
@@ -312,14 +319,17 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
     }
 
     try {
-      const res = await fetch("/api/unavailable-dates", {
-        method: isCurrentlyBlocked ? "DELETE" : "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-key": activeCode
-        },
-        body: JSON.stringify({ date: dateStr, blockedEntirely: true })
-      });
+     const res = await fetch(`${API_URL}/api/unavailable-dates`, {
+  method: isCurrentlyBlocked ? "DELETE" : "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "x-admin-key": activeCode
+  },
+  body: JSON.stringify({
+    date: dateStr,
+    blockedEntirely: true
+  })
+});
 
       if (res.ok) {
         showToast(isCurrentlyBlocked ? `Successfully unblocked ${dateStr} entirely.` : `Blocked ${dateStr} entirely.`);
@@ -365,14 +375,17 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
     });
 
     try {
-      const res = await fetch("/api/unavailable-dates/toggle-slot", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-key": activeCode
-        },
-        body: JSON.stringify({ date: dateStr, slot: slotStr })
-      });
+      const res = await fetch(`${API_URL}/api/unavailable-dates/toggle-slot`, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "x-admin-key": activeCode
+  },
+  body: JSON.stringify({
+    date: dateStr,
+    slot: slotStr
+  })
+});
 
       if (res.ok) {
         showToast(isCurrentlySlotBlocked ? `Unblocked slot "${slotStr}" on ${dateStr}.` : `Blocked slot "${slotStr}" on ${dateStr}.`);
@@ -392,14 +405,14 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
   const handleLeadStatusUpdate = async (leadId: string, nextStatus: string) => {
     const activeCode = localStorage.getItem("saqib_admin_passcode") || "";
     try {
-      const res = await fetch(`/api/leads/${leadId}/status`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-key": activeCode
-        },
-        body: JSON.stringify({ status: nextStatus })
-      });
+      const res = await fetch(`${API_URL}/api/leads/${leadId}/status`, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "x-admin-key": activeCode
+  },
+  body: JSON.stringify({ status: nextStatus })
+});
 
       if (res.ok) {
         setLeads((prev) => 
@@ -422,12 +435,12 @@ export default function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
     }
     try {
       const activeCode = localStorage.getItem("saqib_admin_passcode") || "";
-      const res = await fetch("/api/leads/clear", {
-        method: "POST",
-        headers: {
-          "x-admin-key": activeCode
-        }
-      });
+      const res = await fetch(`${API_URL}/api/leads/clear`, {
+  method: "POST",
+  headers: {
+    "x-admin-key": activeCode
+  }
+});
       if (res.ok) {
         setLeads([]);
         alert("Success: Leads successfully wiped from MongoDB/RAM storage!");
