@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+const API_URL = import.meta.env.VITE_API_URL;
 import { X, RefreshCw, Trash2, Mail, Phone, Calendar, Clipboard, CheckCircle, Search, ToggleLeft } from "lucide-react";
 
 interface LeadsDashboardProps {
@@ -17,7 +18,9 @@ export default function LeadsDashboard({ isOpen, onClose, refreshTrigger }: Lead
   const fetchLeads = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/leads");
+     const API_URL = import.meta.env.VITE_API_URL;
+
+const res = await fetch(`${API_URL}/api/leads`);
       const data = await res.json();
       if (data.success) {
         // Sort newest first
@@ -39,7 +42,9 @@ export default function LeadsDashboard({ isOpen, onClose, refreshTrigger }: Lead
   const clearLeads = async () => {
     if (!window.confirm("Are you sure you want to clear the lead log database? This action is permanent!")) return;
     try {
-      const res = await fetch("/api/leads/clear", { method: "POST" });
+      const res = await fetch(`${API_URL}/api/leads/clear`, {
+  method: "POST"
+});
       const data = await res.json();
       if (data.success) {
         setLeads([]);
