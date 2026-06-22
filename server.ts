@@ -2,6 +2,7 @@ import express from "express";
 import path from "path";
 import dotenv from "dotenv";
 import nodemailer from "nodemailer";
+import cors from "cors";
 import { createServer as createViteServer } from "vite";
 import mongoose from "mongoose";
 import dns from "dns";
@@ -15,11 +16,24 @@ try {
 }
 
 dotenv.config();
+dotenv.config();
+
+const app = express();
+
+// ✅ ADD THIS HERE (VERY IMPORTANT)
+app.use(cors({
+  origin: "https://startupsbysaqib-web.vercel.app",
+  methods: ["GET", "POST", "DELETE", "PUT"],
+  credentials: true
+}));
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // Globally disable TLS reject unauthorized to prevent proxy environments or self-signed certificate chains from breaking Gmail outbounds
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
-const app = express();
+
 const PORT = 3000;
 
 // Lead interface definition
