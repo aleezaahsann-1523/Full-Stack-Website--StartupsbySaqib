@@ -3,13 +3,13 @@ import { ServiceItem, PortfolioItem, Testimonial } from "./types";
 export const galleryImages = [
   {
     id: "g1",
-    imageUrl: "Photos/Stairs.jpg",
+    imageUrl: "Photos/infinity 2.jpg",
     title: "Scent Solitude Product Shoot",
     subtitle: "Aesthetic Glass Presentation"
   },
   {
     id: "g2",
-    imageUrl: "Photos/systems.jpg",
+    imageUrl: "Photos/Infinity wall.jpg",
     title: "Bespoke Cine Setup",
     subtitle: "Cinematic High-End Direction"
   },
@@ -21,7 +21,7 @@ export const galleryImages = [
   },
   {
     id: "g4",
-    imageUrl: "Photos/infinity 2.jpg",
+    imageUrl: "Photos/systems.jpg",
     title: "High Fashion Portrait",
     subtitle: "Boutique Brand Campaign"
   },

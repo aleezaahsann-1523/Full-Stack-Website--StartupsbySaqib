@@ -802,10 +802,10 @@ export default function App() {
             <div className="col-span-1 md:col-span-4 space-y-4">
               <div className="flex flex-col select-none leading-none">
                 <span className="font-serif text-2xl font-bold tracking-wider text-white uppercase">
-                  Saqib
+                  Startups by
                 </span>
                 <span className="font-mono text-[9px] text-neutral-500 tracking-[0.25em] uppercase mt-0.5">
-                  Startups
+                  Saqib
                 </span>
               </div>
               <p className="text-xs text-neutral-500 leading-relaxed font-light max-w-xs">

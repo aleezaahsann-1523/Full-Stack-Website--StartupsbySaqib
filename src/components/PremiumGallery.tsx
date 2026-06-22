@@ -69,9 +69,7 @@ export default function PremiumGallery() {
           >
             <div className="w-8 h-[2px] bg-neutral-900/30 mb-2"></div>
             <p className="font-dm-serif text-[22px] italic text-neutral-900 leading-[1.6] tracking-tight">
-              "At NextSpace, we are passionate about creating exceptional
-              interior and designs that elevate lifestyles and enrich
-              experiences."
+               "At startups by Saqib, We are passionate about the growth of your businesses in accordance to digital world"
             </p>
           </motion.div>
 
@@ -197,9 +195,7 @@ export default function PremiumGallery() {
             className="space-y-2 border-l-2 border-neutral-900/10 pl-4"
           >
             <p className="font-dm-serif text-[20px] italic leading-[1.6] text-neutral-800 tracking-tight">
-              "At NextSpace, we are passionate about creating exceptional
-              interior and designs that elevate lifestyles and enrich
-              experiences."
+              "Media production is not just about creating content. It is proper Science and Stretegy."
             </p>
           </motion.div>
 
@@ -312,11 +308,11 @@ export default function PremiumGallery() {
             AESTHETIC MANIFESTO
           </span>
           <p className="font-dm-serif text-[20px] sm:text-[24px] italic text-neutral-800 leading-relaxed md:leading-relaxed max-w-2xl mx-auto">
-            "Design is not just what it looks like and feels like. Design is how it works and elevates every silent moment."
+            "At startups by Saqib, We are passionate about the growth of your businesses in accordance to digital world"
           </p>
           <div className="flex justify-center items-center gap-2 text-[9px] font-mono tracking-widest uppercase text-neutral-400 font-bold">
             <span className="h-[1px] w-5 bg-neutral-300"></span>
-            Saqib's Studio
+            SBS Studio
             <span className="h-[1px] w-5 bg-neutral-300"></span>
           </div>
         </motion.div>

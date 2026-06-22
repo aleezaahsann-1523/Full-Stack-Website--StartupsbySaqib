@@ -277,7 +277,7 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
                         id="input-first-name"
                         type="text"
                         className="w-full bg-neutral-950 border border-neutral-800 rounded-sm px-3 py-1.5 text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition-colors text-xs"
-                        placeholder="e.g. Saqib"
+                        placeholder="e.g. John"
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
                       />
@@ -291,7 +291,7 @@ export function StartProjectModal({ isOpen, onClose, presetService = "", onSucce
                         id="input-last-name"
                         type="text"
                         className="w-full bg-neutral-950 border border-neutral-800 rounded-sm px-3 py-1.5 text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition-colors text-xs"
-                        placeholder="e.g. Sheikh"
+                        placeholder="e.g. Doe"
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
                       />
@@ -966,7 +966,7 @@ export function ScheduleCallModal({ isOpen, onClose, onSuccess }: ScheduleCallMo
                       id="input-schedule-name"
                       type="text"
                       className="w-full bg-neutral-950 border border-neutral-800 rounded-sm px-3 py-1.5 text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition-colors text-xs"
-                      placeholder="e.g. Saqib Sheikh"
+                      placeholder="e.g. John Doe"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                     />
@@ -980,7 +980,7 @@ export function ScheduleCallModal({ isOpen, onClose, onSuccess }: ScheduleCallMo
                       id="input-schedule-email"
                       type="email"
                       className="w-full bg-neutral-950 border border-neutral-800 rounded-sm px-3 py-1.5 text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition-colors text-xs"
-                      placeholder="e.g. saqib@brand.com"
+                      placeholder="e.g. client@brand.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                     />
