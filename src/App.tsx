@@ -75,22 +75,22 @@ export default function App() {
   const [contactSuccess, setContactSuccess] = useState(false);
   const [contactError, setContactError] = useState("");
   const [contactMailtoUrl, setContactMailtoUrl] = useState("");
-const [contactCopied, setContactCopied] = useState(false);
+  const [contactCopied, setContactCopied] = useState(false);
 
-const handleCopyContactEmail = () => {
-  const emailSubject = `Startups By Saqib - Contact: ${contactSubject}`;
-  const emailBody = `Hi Saqib,\n\nI have reached out via your quick contact form:\n\nName: ${contactName}\nEmail: ${contactEmail}\nSubject: ${contactSubject}\n\nMessage:\n${contactMessage}`;
-  const fullCopypasta = `Recipient: Startupsbysaqib@gmail.com\nSubject: ${emailSubject}\n\n${emailBody}`;
-
-  navigator.clipboard.writeText(fullCopypasta)
-    .then(() => {
-      setContactCopied(true);
-      setTimeout(() => setContactCopied(false), 2000);
-    })
-    .catch((err) => {
-      console.error("Clipboard copy failed:", err);
-    });
-};
+  const handleCopyContactEmail = () => {
+    const emailSubject = `Startups By Saqib - Contact: ${contactSubject}`;
+    const emailBody = `Hi Saqib,\n\nI have reached out via your quick contact form:\n\nName: ${contactName}\nEmail: ${contactEmail}\nSubject: ${contactSubject}\n\nMessage:\n${contactMessage}`;
+    const fullCopypasta = `Recipient: Startupsbysaqib@gmail.com\nSubject: ${emailSubject}\n\n${emailBody}`;
+    
+    navigator.clipboard.writeText(fullCopypasta)
+      .then(() => {
+        setContactCopied(true);
+        setTimeout(() => setContactCopied(false), 2000);
+      })
+      .catch((err) => {
+        console.error("Clipboard copy failed:", err);
+      });
+  };
 
   // Map icon strings to Lucide components
   const getServiceIcon = (iconName: string) => {
@@ -126,8 +126,7 @@ const handleCopyContactEmail = () => {
     setContactError("");
     
     try {
-
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/contact`, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -242,7 +241,7 @@ const handleCopyContactEmail = () => {
                 <span className="block text-4xl sm:text-5xl font-light italic serif text-white opacity-90 font-serif">
                   Crafting
                 </span>
-                <span className="block text-4xl sm:text-6xl lg:text-7xl font-sans font-black uppercase tracking-tight text-[#F5F5F5] leading-none mt-2">
+                <span className="block text-5xl sm:text-6xl lg:text-7xl font-sans font-black uppercase tracking-tight text-[#F5F5F5] leading-none mt-2">
                   Extraordinary
                 </span>
                 <span className="block text-4xl sm:text-6xl lg:text-7xl font-sans font-bold uppercase tracking-tight leading-none mt-1.5 text-stroke-white text-transparent">
@@ -251,7 +250,10 @@ const handleCopyContactEmail = () => {
               </h1>
             </div>
 
-
+            {/* Subheading: Agency Description */}
+            <p className="mt-10 text-base md:text-lg text-[#D9D9D9] font-light max-w-lg leading-relaxed opacity-80 font-sans">
+              We engineer beautiful visual identities, high-ticket photography campaigns, and sub-second loading custom headless e-commerce stores. Our methodology pairs mathematical code precision with high-fashion, premium visual aesthetic.
+            </p>
 
             {/* Buttons: Conversion triggers */}
             <div className="mt-12 flex flex-col sm:flex-row gap-6">
@@ -277,7 +279,7 @@ const handleCopyContactEmail = () => {
             <div className="pt-8 border-t border-white/5 flex items-center gap-8 text-[10px] font-mono text-neutral-500">
               <div className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-ping" />
-                <span>ACTIVE now: SBS Team</span>
+                <span>ACTIVE CAMPAIGNS: ME & APAC</span>
               </div>
               <div>
                 <span>EST. Lahore, PK</span>
@@ -370,9 +372,9 @@ const handleCopyContactEmail = () => {
           
           {/* Header */}
           <div className="mb-16 md:mb-24 text-left">
-<h2 className="font-serif text-4xl md:text-5xl font-bold italic tracking-wide mt-2 text-[#111111]">
-  How We Work
-</h2>
+            <h2 className="font-serif text-4xl md:text-5xl font-bold italic tracking-wide mt-2 text-[#111111]">
+              How We Work
+            </h2>
           </div>
 
           {/* Timeline Grid layout */}
@@ -511,7 +513,7 @@ const handleCopyContactEmail = () => {
                   Initiate Brief
                 </h2>
                 <p className="text-sm text-neutral-400 mt-3 font-light leading-relaxed">
-                  Connect with the lead agency operators. Let's calibrate your e-commerce conversion, visual aesthetics, or media assets.
+                  Connect with the lead agency operators. Let’s calibrate your e-commerce conversion, visual aesthetics, or media assets.
                 </p>
               </div>
 
@@ -716,7 +718,6 @@ const handleCopyContactEmail = () => {
                   </div>
 
                   {/* Immediate Double Send fallback */}
-
                   <div className="p-4 bg-neutral-950 border border-neutral-850 rounded-xl space-y-3.5 max-w-sm mx-auto text-start">
                     <span className="font-mono text-[9px] text-neutral-500 tracking-widest uppercase block border-b border-neutral-900 pb-1.5">Direct Lead Mirror</span>
                     
@@ -795,9 +796,7 @@ const handleCopyContactEmail = () => {
           </div>
 
         </div>
-      </section>
-
-      {/* 9. FOOTER FOR REAL AGENCY LOOK */}
+      </section>      {/* 8. FOOTER FOR REAL AGENCY LOOK */}
       <footer className="bg-black border-t border-white/5 text-neutral-400 font-sans py-16">
         <div className="max-w-7xl mx-auto px-6 space-y-12">
           
